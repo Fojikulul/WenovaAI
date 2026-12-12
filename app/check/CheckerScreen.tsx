@@ -18,7 +18,10 @@ export default function CheckerScreen() {
       >
         <HeroBackdrop />
 
-        <HeroPill>Congressional App Challenge winner</HeroPill>
+        <HeroPill>
+          Congressional App Challenge winner
+          <span className="font-normal whitespace-nowrap text-muted"> · 2027</span>
+        </HeroPill>
         <HeroHeadline />
         <MistakeStickers />
       </section>
