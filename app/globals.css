@@ -196,6 +196,47 @@
 }
 
 
+/* Ruled notebook lines in the writing box. "local" makes them scroll with the text. */
+.notebook-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 calc(1.7em - 1px),
+    var(--paper-line) calc(1.7em - 1px) 1.7em
+  );
+  background-position: 0 0.25rem;
+  background-attachment: local;
+}
+
+/* The example fix on the home page plays once, after the headline finishes typing. */
+.fix-strike {
+  background: linear-gradient(var(--mistake-line), var(--mistake-line)) no-repeat 0 58% / 0% 2px;
+  animation: fix-strike 0.45s 3.4s ease-out forwards;
+}
+
+.fix-pop {
+  display: inline-block;
+  opacity: 0;
+  animation: fix-pop 0.4s 3.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes fix-strike {
+  to {
+    background-size: 100% 2px;
+    color: var(--muted);
+  }
+}
+
+@keyframes fix-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .hero-caret-wait {
   animation:
     hero-blink 1s step-end infinite,

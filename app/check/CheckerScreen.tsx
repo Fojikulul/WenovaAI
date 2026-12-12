@@ -36,6 +36,11 @@ export default function CheckerScreen() {
           <EssayChecker lessons={lessons} />
         </div>
       </div>
+
+      <p className="mt-3 shrink-0 text-center text-sm text-muted">
+        <span className="font-bold text-heading">Congressional App Challenge winner</span> · Made by students, for
+        English learners
+      </p>
     </div>
   );
 }

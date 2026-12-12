@@ -358,6 +358,8 @@ export default function EssayChecker({ lessons }: { lessons: Record<string, Less
             </div>
 
             <div className="relative flex min-h-0 flex-1 flex-col">
+              {/* Notebook margin line. */}
+              <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-9 w-px bg-mistake-line/25" />
               {text === "" && !checking && (
                 <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-4 px-4 pb-8 text-center">
                   <p className="text-muted">Paste your essay to get started</p>
@@ -404,7 +406,7 @@ export default function EssayChecker({ lessons }: { lessons: Record<string, Less
                 // Locked while checking, so the highlights match the text that was sent.
                 readOnly={checking}
                 aria-describedby="essay-counter essay-too-long"
-                className="block w-full flex-1 resize-none bg-transparent px-4 pt-1 pb-3 text-lg leading-[1.7] text-text focus-visible:outline-none"
+                className="notebook-lines block w-full flex-1 resize-none bg-transparent pt-1 pr-4 pb-3 pl-12 text-lg leading-[1.7] text-text focus-visible:outline-none"
               />
             </div>
           </div>
@@ -556,9 +558,22 @@ export default function EssayChecker({ lessons }: { lessons: Record<string, Less
       </p>
 
       {status === "editing" && (
-        <CenteredState icon={<FileTextIcon size={32} />} title="Ready when you are">
-          <p className="mt-2 text-muted">Paste your essay and press Check my writing.</p>
-        </CenteredState>
+        <div className="flex flex-1 flex-col items-center justify-center py-8 text-center">
+          <h3 className="text-lg font-semibold md:text-xl">Ready when you are</h3>
+          <p className="mt-1 text-muted">Paste your essay and press Check my writing.</p>
+          {/* A sample fix (from the "Try a sample" essay), so students see what feedback looks like. */}
+          <div aria-hidden="true" className="mt-6 w-full max-w-sm -rotate-1 rounded-xl border border-divider bg-background p-4 text-left shadow-[0_1px_2px_rgb(0_0_0/0.04),0_10px_24px_-12px_rgb(0_0_0/0.18)]">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-sm font-bold text-muted">Example fix</span>
+              <span className="rounded-full bg-tag-bg px-2.5 py-0.5 text-sm font-bold text-tag-text">Past Simple</span>
+            </div>
+            <p className="mt-2 text-lg">
+              I didn&apos;t <span className="fix-strike">knew</span>{" "}
+              <span className="fix-pop font-bold text-correct-text">know</span> anyone.
+            </p>
+            <p className="mt-1 text-base text-muted">After &ldquo;didn&apos;t,&rdquo; use the base verb.</p>
+          </div>
+        </div>
       )}
 
       {checking && (
@@ -663,7 +678,7 @@ export default function EssayChecker({ lessons }: { lessons: Record<string, Less
     <div
       ref={cardRef}
       data-status={status}
-      className="flex h-full scroll-mt-[calc(var(--header-height)+0.75rem)] flex-col overflow-hidden rounded-2xl border border-divider bg-background shadow-sm"
+      className="flex h-full scroll-mt-[calc(var(--header-height)+0.75rem)] flex-col overflow-hidden rounded-[1.25rem] border border-divider bg-background shadow-[0_1px_2px_rgb(0_0_0/0.04),0_16px_40px_-16px_rgb(0_0_0/0.14)]"
     >
       <div aria-hidden="true" className="relative h-[3px] shrink-0 overflow-hidden bg-secondary">
         {checking && (
