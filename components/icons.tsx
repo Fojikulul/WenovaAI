@@ -148,3 +148,13 @@ export function PencilIcon({ size }: IconProps) {
     </Icon>
   );
 }
+
+export function LinesIcon({ size }: IconProps) {
+  return (
+    <Icon size={size}>
+      <path d="M4 6h16" />
+      <path d="M4 12h16" />
+      <path d="M4 18h16" />
+    </Icon>
+  );
+}

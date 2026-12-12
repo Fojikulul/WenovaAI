@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, type Variants } from "motion/react";
-import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import GradeCard from "@/components/GradeCard";
 import HighlightedText, { locateMistakes, withFixes } from "@/components/HighlightedText";
 import {
@@ -10,6 +10,7 @@ import {
   ClipboardIcon,
   ExternalLinkIcon,
   FileTextIcon,
+  LinesIcon,
   PencilIcon,
   UndoIcon,
   UploadIcon,
@@ -75,6 +76,36 @@ function plural(count: number, word: string) {
   return `${count.toLocaleString("en-US")} ${word}${count === 1 ? "" : "s"}`;
 }
 
+// "Ruled" notebook lines in the writing box. On by default; the choice is kept in this browser.
+const RULED_KEY = "wenova-ruled";
+const RULED_CHANGED = "wenova-ruled-change";
+
+function subscribeRuled(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  window.addEventListener(RULED_CHANGED, onChange);
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener(RULED_CHANGED, onChange);
+  };
+}
+
+function readRuled() {
+  try {
+    return localStorage.getItem(RULED_KEY) !== "off";
+  } catch {
+    return true;
+  }
+}
+
+function saveRuled(on: boolean) {
+  try {
+    localStorage.setItem(RULED_KEY, on ? "on" : "off");
+  } catch {
+    // Storage blocked: it still changes for this page view.
+  }
+  window.dispatchEvent(new Event(RULED_CHANGED));
+}
+
 function CenteredState({ icon, title, children }: { icon: ReactNode; title: string; children?: ReactNode }) {
   return (
     <div className="flex flex-1 flex-col items-center justify-center py-8 text-center">
@@ -110,6 +141,7 @@ type Status = "editing" | "checking" | "results";
 
 export default function EssayChecker({ lessons }: { lessons: Record<string, LessonInfo> }) {
   const [text, setText] = useState("");
+  const ruled = useSyncExternalStore(subscribeRuled, readRuled, () => true);
   const [status, setStatus] = useState<Status>("editing");
   const [error, setError] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
@@ -330,9 +362,25 @@ export default function EssayChecker({ lessons }: { lessons: Record<string, Less
       <Pane
         titleId="writing-title"
         title={
-          <h2 id="writing-title" className={paneTitle}>
-            <label htmlFor="essay">Your writing</label>
-          </h2>
+          <div className="flex w-full items-center gap-3">
+            <h2 id="writing-title" className={paneTitle}>
+              <label htmlFor="essay">Your writing</label>
+            </h2>
+            <button
+              type="button"
+              aria-pressed={ruled}
+              onClick={() => saveRuled(!ruled)}
+              className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 text-base font-bold transition-colors ${
+                ruled
+                  ? "border-divider bg-surface text-heading"
+                  : "border-dashed border-border bg-background text-muted hover:text-heading"
+              }`}
+            >
+              <LinesIcon size={16} />
+              Ruled
+              <span className="sr-only"> lines</span>
+            </button>
+          </div>
         }
         className="flex border-b border-divider lg:border-r lg:border-b-0"
       >
@@ -359,7 +407,9 @@ export default function EssayChecker({ lessons }: { lessons: Record<string, Less
 
             <div className="relative flex min-h-0 flex-1 flex-col">
               {/* Notebook margin line. */}
-              <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-9 w-px bg-mistake-line/25" />
+              {ruled && (
+                <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-9 w-px bg-mistake-line/25 [[data-theme=dark]_&]:bg-mistake-line/35" />
+              )}
               {text === "" && !checking && (
                 <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-4 px-4 pb-8 text-center">
                   <p className="text-muted">Paste your essay to get started</p>
@@ -406,7 +456,7 @@ export default function EssayChecker({ lessons }: { lessons: Record<string, Less
                 // Locked while checking, so the highlights match the text that was sent.
                 readOnly={checking}
                 aria-describedby="essay-counter essay-too-long"
-                className="notebook-lines block w-full flex-1 resize-none bg-transparent pt-1 pr-4 pb-3 pl-12 text-lg leading-[1.7] text-text focus-visible:outline-none"
+                className={`block w-full flex-1 resize-none bg-transparent pt-1 pr-4 pb-3 text-lg leading-[1.7] text-text focus-visible:outline-none ${ruled ? "notebook-lines pl-12" : "pl-4"}`}
               />
             </div>
           </div>

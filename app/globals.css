@@ -75,7 +75,7 @@
   --hint-border: #f79009;
 
   --paper: #171716;
-  --paper-line: #232320;
+  --paper-line: #2a2a27; /* a little brighter than the card, so the ruled lines show at night */
   --paper-edge: #2e2e2a;
   --paper-fold: #262623;
 
