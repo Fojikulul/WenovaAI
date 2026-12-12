@@ -106,6 +106,42 @@ function saveRuled(on: boolean) {
   window.dispatchEvent(new Event(RULED_CHANGED));
 }
 
+// A small ring in the writing box's corner: how much of the character limit is used.
+function CharMeter({ length }: { length: number }) {
+  const share = Math.min(length / MAX_LENGTH, 1);
+  const over = length > MAX_LENGTH;
+  const near = length >= NEAR_LIMIT;
+  const left = MAX_LENGTH - length;
+  const r = 9;
+  const ring = 2 * Math.PI * r;
+  const color = over ? "var(--mistake-line)" : near ? "var(--hint-border)" : "var(--secondary)";
+  return (
+    <span className="mr-auto inline-flex items-center gap-1.5 pl-1 text-sm text-muted" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 22 22" className="-rotate-90">
+        <circle cx="11" cy="11" r={r} fill="none" stroke="var(--divider)" strokeWidth="2.5" />
+        <circle
+          cx="11"
+          cy="11"
+          r={r}
+          fill="none"
+          stroke={color}
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeDasharray={ring}
+          strokeDashoffset={ring * (1 - share)}
+          className="transition-[stroke-dashoffset] duration-300"
+        />
+      </svg>
+      {/* The number shows once there's text: "120 left", or how many over. */}
+      {length > 0 && (
+        <span className={over ? "font-bold text-mistake-text" : near ? "font-bold text-hint-text" : undefined}>
+          {over ? `${(-left).toLocaleString("en-US")} over` : `${left.toLocaleString("en-US")} left`}
+        </span>
+      )}
+    </span>
+  );
+}
+
 function CenteredState({ icon, title, children }: { icon: ReactNode; title: string; children?: ReactNode }) {
   return (
     <div className="flex flex-1 flex-col items-center justify-center py-8 text-center">
@@ -391,6 +427,7 @@ export default function EssayChecker({ lessons }: { lessons: Record<string, Less
             }`}
           >
             <div className="flex min-h-10 shrink-0 items-center justify-end gap-2 px-2 pt-2">
+              {!checking && <CharMeter length={length} />}
               {!checking && text !== "" && (
                 <button type="button" onClick={clear} className={smallButton}>
                   <XIcon size={16} />
@@ -695,7 +732,7 @@ export default function EssayChecker({ lessons }: { lessons: Record<string, Less
         >
           {text.trim() === "" ? (
             // Says why "Check my writing" is greyed out, so it doesn't look broken.
-            "Add your writing above to check it"
+            `Add your writing above to check it · up to ${MAX_LENGTH.toLocaleString("en-US")} characters`
           ) : (
             <>
               {plural(countWords(text), "word")} · {length.toLocaleString("en-US")} /{" "}
