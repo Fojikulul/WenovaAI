@@ -18,11 +18,7 @@ export default function CheckerScreen() {
       >
         <HeroBackdrop />
 
-        <HeroPill>
-          <span className="hidden sm:inline">A writing coach for everyone who asks </span>
-          <span className="sm:hidden">For everyone who asks </span>
-          <span className="font-bold text-heading">“is my English correct?”</span>
-        </HeroPill>
+        <HeroPill>Congressional App Challenge winner</HeroPill>
         <HeroHeadline />
         <MistakeStickers />
       </section>
@@ -36,11 +32,6 @@ export default function CheckerScreen() {
           <EssayChecker lessons={lessons} />
         </div>
       </div>
-
-      <p className="mt-3 shrink-0 text-center text-sm text-muted">
-        <span className="font-bold text-heading">Congressional App Challenge winner</span> · Made by students, for
-        English learners
-      </p>
     </div>
   );
 }
