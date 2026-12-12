@@ -35,7 +35,7 @@ export default function ThemeToggle() {
       onClick={toggle}
       whileTap={{ scale: 0.9 }}
       aria-label={`Switch to ${next} theme`}
-      className="flex size-11 items-center justify-center overflow-hidden rounded-xl border border-divider bg-background text-heading transition-colors hover:bg-surface"
+      className="flex size-11 items-center justify-center overflow-hidden rounded-full border border-divider bg-background shadow-sm text-heading transition-colors hover:bg-surface"
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.svg

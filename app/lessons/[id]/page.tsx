@@ -100,7 +100,7 @@ async function LessonContent({ params }: { params: Promise<{ id: string }> }) {
           id="lesson-title"
           className="mt-3 animate-fade-up text-[2.25rem] leading-[1.1] font-semibold tracking-tight [animation-delay:80ms] md:text-[2.75rem]"
         >
-          <span className="bg-linear-to-r from-heading to-secondary bg-clip-text pb-1 text-transparent">
+          <span className="text-secondary">
             {lesson.title}
           </span>
         </h1>

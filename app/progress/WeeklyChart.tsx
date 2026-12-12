@@ -30,7 +30,7 @@ export default function WeeklyChart({ timestamps }: { timestamps: string[] }) {
               </span>
               <span aria-hidden="true" className="flex w-full max-w-10 flex-1 items-end">
                 <motion.span
-                  className={`block w-full rounded-t-md ${day.count > 0 ? "bg-linear-to-t from-primary to-logo-green" : "bg-divider"}`}
+                  className={`block w-full rounded-t-md ${day.count > 0 ? "bg-secondary" : "bg-divider"}`}
                   initial={{ height: 0 }}
                   animate={{ height: day.count > 0 ? `${(day.count / highest) * 100}%` : "4px" }}
                   transition={{ type: "spring", stiffness: 200, damping: 24, delay: index * 0.05 }}

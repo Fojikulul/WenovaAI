@@ -114,17 +114,10 @@ export default function HeroHeadline() {
     Array.from({ length: to - from }, (_, i) => render(from + i));
 
   return (
-    <div className="relative mx-auto mb-3 w-fit max-w-full [@media(max-height:820px)]:mb-6">
-      <div
-        aria-hidden="true"
-        className="hero-paper pointer-events-none absolute -inset-x-4 -top-5 -bottom-5 -z-5 animate-fade-up rounded-2xl border border-paper-edge bg-paper/85 shadow-sm [animation-delay:80ms] md:-inset-x-7 lg:-inset-x-9"
-      >
-        <span className="absolute bottom-0 left-0 size-6 bg-paper-fold [clip-path:polygon(0_0,100%_0,100%_100%)]" />
-      </div>
-
+    <div className="relative mx-auto w-fit max-w-full">
       <h1
         id="hero-title"
-        className="mt-10 text-[2rem] min-[400px]:text-[2.25rem] leading-[1.1] font-semibold tracking-tight text-balance md:text-5xl lg:text-[3.5rem] lg:[@media(max-height:820px)]:text-[2.75rem]"
+        className="mt-5 text-[2rem] min-[400px]:text-[2.25rem] leading-[1.05] font-extrabold tracking-[-0.035em] text-balance md:text-5xl lg:text-[3.5rem] lg:[@media(max-height:820px)]:text-[2.75rem]"
       >
         {/* One string: Chrome drops a lone space between two text parts here. */}
         <span className="sr-only">{`${LINE_1} ${LINE_2}`}</span>
@@ -164,8 +157,9 @@ export default function HeroHeadline() {
         </span>
       </h1>
 
-      <p className="mx-auto mt-3 max-w-xl animate-fade-up text-muted [animation-delay:160ms]">
-        Paste your essay, fix your mistakes, and practice the rules.
+      <p className="mx-auto mt-3 max-w-xl animate-fade-up text-balance text-muted [animation-delay:160ms] md:text-lg">
+        Paste your essay, fix your mistakes
+        <span className="hidden sm:inline"> with clear teacher-style notes</span>, and practice the rules.
       </p>
 
       {/* Without JavaScript nothing would type, so show the finished text. */}

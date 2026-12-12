@@ -325,7 +325,7 @@ export default function LessonsBrowser({
               >
                 <h2 id={`section-${section.id}`} className="flex items-center gap-2 text-2xl font-semibold">
                   {section.title}
-                  <span aria-hidden="true" className="size-2 rounded-full bg-logo-green" />
+                  <span aria-hidden="true" className="size-2 rounded-full bg-secondary" />
                   <span className="rounded-lg border border-divider px-2 text-base leading-7 font-bold text-muted">
                     <span className="sr-only">: </span>
                     {section.cards.length}

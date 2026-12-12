@@ -105,7 +105,7 @@ function MistakeSentence({
       transition={{ type: "spring", stiffness: 300, damping: 26 }}
       className="relative mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-2 overflow-hidden rounded-xl border-l-4 border-primary bg-surface px-4 py-3 text-xl leading-snug"
     >
-      <span className="pointer-events-none absolute inset-0 bg-linear-to-r from-primary/10 via-transparent to-logo-green/10" />
+      <span className="pointer-events-none absolute inset-0 bg-linear-to-r from-secondary/10 via-transparent to-secondary/5" />
       {sentenceChunks(sentence).map((chunk, index) => {
         const tappable = options.includes(chunk.word);
         const isAnswer = answered && chunk.word === answer;
@@ -608,7 +608,7 @@ export default function Quiz({
         </p>
         <div aria-hidden="true" className="h-2 flex-1 overflow-hidden rounded-full bg-divider">
           <motion.div
-            className="h-full origin-left rounded-full bg-linear-to-r from-primary to-logo-green"
+            className="h-full origin-left rounded-full bg-secondary"
             initial={false}
             animate={{ scaleX: progress }}
             transition={{ type: "spring", stiffness: 200, damping: 26 }}

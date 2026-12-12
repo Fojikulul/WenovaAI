@@ -52,13 +52,13 @@ function loadDraft(): string {
 }
 
 const primaryButton =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 font-bold text-on-primary transition-colors hover:bg-primary-hover active:bg-primary-hover aria-disabled:cursor-not-allowed aria-disabled:opacity-60 aria-disabled:hover:bg-primary";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-bold text-on-primary transition-colors hover:bg-primary-hover active:bg-primary-hover aria-disabled:cursor-not-allowed aria-disabled:opacity-60 aria-disabled:hover:bg-primary";
 const secondaryButton =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border-2 border-primary bg-background px-[22px] py-[10px] font-bold text-primary transition-colors hover:bg-surface";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-primary bg-background px-[22px] py-[10px] font-bold text-primary transition-colors hover:bg-surface";
 const smallButton =
   "inline-flex h-8 items-center gap-1.5 rounded-md border border-divider bg-surface px-2.5 text-base font-bold text-primary transition-colors hover:border-primary";
 const startButton =
-  "pointer-events-auto inline-flex min-h-11 items-center gap-2 rounded-lg border border-dashed border-border bg-background px-4 font-bold text-primary transition-colors hover:border-primary hover:bg-surface";
+  "pointer-events-auto inline-flex min-h-11 items-center gap-2 rounded-full border border-divider bg-background px-4 shadow-sm font-bold text-primary transition-colors hover:border-primary hover:bg-surface";
 const paneTitle = "text-lg leading-snug font-semibold md:text-xl";
 
 const springIn: Variants = {
@@ -628,9 +628,16 @@ export default function EssayChecker({ lessons }: { lessons: Record<string, Less
           id="essay-counter"
           className={nearLimit ? "font-bold text-hint-text" : "text-muted"}
         >
-          {plural(countWords(text), "word")} · {length.toLocaleString("en-US")} /{" "}
-          {MAX_LENGTH.toLocaleString("en-US")} characters
-          {nearLimit && !tooLong && " · Almost at the limit"}
+          {text.trim() === "" ? (
+            // Says why "Check my writing" is greyed out, so it doesn't look broken.
+            "Add your writing above to check it"
+          ) : (
+            <>
+              {plural(countWords(text), "word")} · {length.toLocaleString("en-US")} /{" "}
+              {MAX_LENGTH.toLocaleString("en-US")} characters
+              {nearLimit && !tooLong && " · Almost at the limit"}
+            </>
+          )}
         </p>
         {/* Not a submit button: a click on "Edit my writing" in the same spot could send the essay again. */}
         <button
@@ -658,7 +665,7 @@ export default function EssayChecker({ lessons }: { lessons: Record<string, Less
       data-status={status}
       className="flex h-full scroll-mt-[calc(var(--header-height)+0.75rem)] flex-col overflow-hidden rounded-2xl border border-divider bg-background shadow-sm"
     >
-      <div aria-hidden="true" className="relative h-1 shrink-0 overflow-hidden bg-linear-to-r from-primary to-logo-green">
+      <div aria-hidden="true" className="relative h-[3px] shrink-0 overflow-hidden bg-secondary">
         {checking && (
           <span className="absolute inset-y-0 left-0 w-1/3 animate-shimmer bg-linear-to-r from-transparent via-white/90 to-transparent" />
         )}

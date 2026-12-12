@@ -104,7 +104,7 @@ export default function LessonView({
             transition={{ duration: 0.5 }}
             className="mb-2 flex justify-center"
           >
-            <span className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-primary to-secondary px-4 py-1 text-on-primary">
+            <span className="inline-flex items-center gap-2 rounded-full bg-secondary px-4 py-1 text-on-secondary">
               Level up! You&apos;re now at {MASTERY_LABELS[levelUp]}.
             </span>
           </motion.span>
@@ -129,7 +129,7 @@ export default function LessonView({
 
   return (
     <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-divider bg-background shadow-sm">
-      <div aria-hidden="true" className="h-1 shrink-0 bg-linear-to-r from-primary to-logo-green" />
+      <div aria-hidden="true" className="h-1 shrink-0 bg-secondary" />
 
       <div className="grid min-h-0 flex-1 lg:grid-cols-2">
         <section
@@ -152,7 +152,7 @@ export default function LessonView({
                 <motion.li key={index} variants={springIn} className="flex gap-3">
                   <span
                     aria-hidden="true"
-                    className="mt-[calc(0.8em-0.25rem)] size-2 shrink-0 rounded-full bg-logo-green"
+                    className="mt-[calc(0.8em-0.25rem)] size-2 shrink-0 rounded-full bg-secondary"
                   />
                   <span>
                     <RuleText text={sentence} delay={index * 0.1} />

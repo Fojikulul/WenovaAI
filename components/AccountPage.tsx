@@ -24,7 +24,7 @@ export function AccountPage({
           id="page-title"
           className="animate-fade-up text-[2.25rem] leading-[1.1] font-semibold tracking-tight md:text-[2.75rem]"
         >
-          <span className="bg-linear-to-r from-heading to-secondary bg-clip-text pb-1 text-transparent">
+          <span className="text-secondary">
             {title}
           </span>
         </h1>
@@ -39,7 +39,7 @@ export function AccountPage({
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <div className={`${card} ${className}`}>
-      <div aria-hidden="true" className="h-1 bg-linear-to-r from-primary to-logo-green" />
+      <div aria-hidden="true" className="h-1 bg-secondary" />
       <div className="p-5 md:p-6">{children}</div>
     </div>
   );

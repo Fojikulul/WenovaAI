@@ -42,41 +42,26 @@ export default function CookieNotice() {
       {!seen && (
         <motion.section
           aria-label="Cookies"
-          initial={{ opacity: 0, y: 24, scale: 0.97 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 24, scale: 0.97 }}
-          transition={{ type: "spring", stiffness: 300, damping: 26, delay: 0.6 }}
-          className="fixed inset-x-3 bottom-3 z-30 rounded-2xl border border-divider bg-background p-4 shadow-xl sm:inset-x-auto sm:left-4 sm:bottom-4 sm:max-w-sm"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 16 }}
+          transition={{ type: "spring", stiffness: 300, damping: 28, delay: 0.6 }}
+          // A slim bar, so it doesn't cover the writing box.
+          className="fixed inset-x-2 bottom-2 z-30 mx-auto flex max-w-2xl items-center gap-3 rounded-full border border-divider bg-background py-1.5 pr-1.5 pl-4 text-[0.9375rem] shadow-lg"
         >
-          <div className="flex gap-3">
-            {/* Icon paths from Lucide (lucide.dev), ISC license. */}
-            <span
-              aria-hidden="true"
-              className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-tag-bg text-tag-text"
-            >
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5" />
-                <path d="M8.5 8.5v.01" />
-                <path d="M16 15.5v.01" />
-                <path d="M12 12v.01" />
-                <path d="M11 17v.01" />
-                <path d="M7 14v.01" />
-              </svg>
-            </span>
-            <p>
-              Wenova only uses cookies to keep you signed in. No ads, no tracking.{" "}
-              <Link href="/cookies" className="font-bold text-secondary underline underline-offset-[3px] hover:text-secondary-hover">
-                Learn more
-              </Link>
-            </p>
-          </div>
+          <p className="min-w-0 flex-1 leading-snug">
+            Only sign-in cookies. No ads, no tracking.{" "}
+            <Link href="/cookies" className="font-bold whitespace-nowrap text-secondary underline underline-offset-[3px] hover:text-secondary-hover">
+              Learn more
+            </Link>
+          </p>
           <motion.button
             type="button"
             onClick={dismiss}
             whileTap={{ scale: 0.97 }}
-            className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-primary px-5 font-bold text-on-primary transition-colors hover:bg-primary-hover"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-primary px-5 font-bold text-on-primary transition-colors hover:bg-primary-hover"
           >
-            OK, got it
+            OK
           </motion.button>
         </motion.section>
       )}

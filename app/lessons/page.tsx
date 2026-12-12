@@ -24,7 +24,7 @@ export default function LessonsPage() {
           className="max-w-3xl animate-fade-up text-[2.25rem] leading-[1.05] font-semibold tracking-tight md:text-[3.25rem]"
         >
           Grammar lessons, from the first rule{" "}
-          <span className="bg-linear-to-r from-heading to-secondary bg-clip-text pb-1 text-transparent">
+          <span className="text-secondary">
             to the final quiz
           </span>
         </h1>
