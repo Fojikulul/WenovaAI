@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { card, primaryButton, secondaryButton } from "./ui";
+import StageBand from "@/components/StageBand";
 
 export function AccountPage({
   title,
@@ -17,7 +18,8 @@ export function AccountPage({
     <div
       className={`mx-auto w-full px-4 pb-12 md:px-6 ${width === "narrow" ? "max-w-[560px]" : "max-w-[1240px]"}`}
     >
-      <section aria-labelledby="page-title" className="relative isolate py-8 text-center md:py-10">
+      <section aria-labelledby="page-title" className="relative py-8 text-center md:py-10">
+        <StageBand start="5rem" />
         <h1
           id="page-title"
           className="animate-fade-up text-[2.25rem] leading-[1.1] font-semibold tracking-tight md:text-[2.75rem]"

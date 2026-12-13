@@ -71,9 +71,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {/* Phones: the three pages sit on their own row instead of a menu button. */}
           <MobileNav />
         </header>
-        {/* overflow-x-clip: the hero's full-width backdrop can never make
-            the page scroll sideways. */}
-        <main className="flex-1 overflow-x-clip">{children}</main>
+        {/* overflow-clip: the full-width stage band (components/StageBand.tsx) can never make
+            the page scroll sideways, and it stops at the footer. */}
+        <main className="flex-1 overflow-clip">{children}</main>
         {/* Exactly --footer-height tall from 1024px up (see globals.css). */}
         <footer className="border-t border-divider text-base text-muted">
           <div className="mx-auto flex min-h-11 w-full max-w-[1240px] flex-wrap items-center justify-between gap-x-6 px-4 md:px-6 lg:h-11">

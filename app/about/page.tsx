@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ExternalLinkIcon } from "@/components/icons";
 import { primaryButton, secondaryButton, textLink } from "@/components/ui";
 import Reveal from "./Reveal";
+import StageBand from "@/components/StageBand";
 
 const DESCRIPTION =
   "Why we built Wenova: a patient writing coach for students learning English, made by students who learned it the hard way.";
@@ -22,7 +23,8 @@ const heading = "text-2xl leading-tight font-semibold tracking-tight md:text-3xl
 export default function AboutPage() {
   return (
     <div className="mx-auto w-full max-w-[1240px] px-4 pb-16 md:px-6">
-      <section aria-labelledby="about-title" className="relative isolate py-10 text-center md:py-14">
+      <section aria-labelledby="about-title" className="relative py-10 text-center md:py-14">
+        <StageBand start="1.5rem" />
         <h1
           id="about-title"
           className="animate-fade-up text-[2.5rem] leading-[1.05] font-semibold tracking-tight md:text-[3.5rem]"

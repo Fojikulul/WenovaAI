@@ -8,6 +8,7 @@ import { lessonDifficulty } from "@/lib/learning";
 import { getLesson, getLessonPlace, getLessons, ruleSentences } from "../lesson";
 import { getQuizLengths } from "../quiz-lengths";
 import LessonView from "./LessonView";
+import StageBand from "@/components/StageBand";
 
 export function generateStaticParams() {
   return getLessons().map((lesson) => ({ id: lesson.id }));
@@ -65,7 +66,8 @@ async function LessonContent({ params }: { params: Promise<{ id: string }> }) {
 
   return (
     <>
-      <section aria-labelledby="lesson-title" className="relative isolate shrink-0 py-4 text-center md:py-5">
+      <section aria-labelledby="lesson-title" className="relative shrink-0 py-4 text-center md:py-5">
+        <StageBand start="6rem" />
         <Link
           href="/lessons"
           className="mb-2 inline-flex min-h-11 items-center gap-2 font-bold text-secondary underline underline-offset-[3px] transition-colors hover:text-secondary-hover lg:absolute lg:top-4 lg:left-0 lg:mb-0"
