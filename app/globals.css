@@ -21,6 +21,13 @@
   --tag-bg: #e4f1ea;
   --tag-text: #17603f;
   --logo-green: #2fa36b; /* decoration only: too light for text or borders */
+  /* The folded-paper W (components/LogoMark.tsx): 1 is the lit face, 2 the shaded one. */
+  --logo-ink-1: #3b4048;
+  --logo-ink-2: #1f2328;
+  --logo-ink-3: #2c3036;
+  --logo-green-1: #2a9a63;
+  --logo-green-2: #17603f;
+  --logo-green-3: #1f7a52;
 
   --mistake-bg: #fef3f2;
   --mistake-line: #d92d20;
@@ -58,6 +65,13 @@
   --primary: #f4f3ee;
   --primary-hover: #d9d7d0;
   --on-primary: #121211;
+  --logo-ink-1: #f4f3ee;
+  --logo-ink-2: #c9c6bd;
+  --logo-ink-3: #dedbd3;
+  --logo-green-1: #5fd49d;
+  --logo-green-2: #2f9e69;
+  --logo-green-3: #45b882;
+
   --secondary: #4fc58f;
   --secondary-hover: #7ad6ab;
   --on-secondary: #0f0f0e;
@@ -190,12 +204,6 @@
 }
 
 /* A plain class, not a Tailwind @utility: a utility named bg-grid clashes with Tailwind's bg-* colors and is silently dropped. */
-.hero-dots {
-  background-image: radial-gradient(var(--divider) 1.2px, transparent 1.4px);
-  background-size: 22px 22px;
-}
-
-
 /* Ruled notebook lines in the writing box. "local" makes them scroll with the text. */
 .notebook-lines {
   background-image: repeating-linear-gradient(

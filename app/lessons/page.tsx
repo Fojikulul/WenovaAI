@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import HeroBackdrop from "@/components/HeroBackdrop";
 import { getLessonCards, getLessonGroups } from "./lesson";
 import LessonsBrowser from "./LessonsBrowser";
 
@@ -18,7 +17,6 @@ export default function LessonsPage() {
   return (
     <div className="mx-auto w-full max-w-[1240px] px-4 pb-12 md:px-6">
       <section aria-labelledby="lessons-title" className="relative isolate py-8 md:py-10">
-        <HeroBackdrop />
         <h1
           id="lessons-title"
           className="max-w-3xl animate-fade-up text-[2.25rem] leading-[1.05] font-semibold tracking-tight md:text-[3.25rem]"

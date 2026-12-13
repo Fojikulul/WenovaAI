@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import HeroBackdrop from "@/components/HeroBackdrop";
 import HeroPill from "@/components/HeroPill";
 import { DifficultyBadge } from "@/components/LessonBadges";
 import { lessonDifficulty } from "@/lib/learning";
@@ -67,7 +66,6 @@ async function LessonContent({ params }: { params: Promise<{ id: string }> }) {
   return (
     <>
       <section aria-labelledby="lesson-title" className="relative isolate shrink-0 py-4 text-center md:py-5">
-        <HeroBackdrop />
         <Link
           href="/lessons"
           className="mb-2 inline-flex min-h-11 items-center gap-2 font-bold text-secondary underline underline-offset-[3px] transition-colors hover:text-secondary-hover lg:absolute lg:top-4 lg:left-0 lg:mb-0"

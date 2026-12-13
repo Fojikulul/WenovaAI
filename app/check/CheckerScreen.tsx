@@ -1,5 +1,4 @@
 import { getLessons } from "@/app/lessons/lesson";
-import HeroBackdrop from "@/components/HeroBackdrop";
 import HeroHeadline from "@/components/HeroHeadline";
 import HeroPill from "@/components/HeroPill";
 import MistakeStickers from "@/components/MistakeStickers";
@@ -16,8 +15,6 @@ export default function CheckerScreen() {
         aria-labelledby="hero-title"
         className="relative isolate shrink-0 pt-5 pb-6 text-center md:pt-8 md:pb-8 [@media(max-height:820px)]:py-4"
       >
-        <HeroBackdrop />
-
         <HeroPill>
           Congressional App Challenge winner
           <span className="font-normal whitespace-nowrap text-muted"> · 2027</span>

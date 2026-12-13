@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import HeroBackdrop from "./HeroBackdrop";
 import { card, primaryButton, secondaryButton } from "./ui";
 
 export function AccountPage({
@@ -19,7 +18,6 @@ export function AccountPage({
       className={`mx-auto w-full px-4 pb-12 md:px-6 ${width === "narrow" ? "max-w-[560px]" : "max-w-[1240px]"}`}
     >
       <section aria-labelledby="page-title" className="relative isolate py-8 text-center md:py-10">
-        <HeroBackdrop />
         <h1
           id="page-title"
           className="animate-fade-up text-[2.25rem] leading-[1.1] font-semibold tracking-tight md:text-[2.75rem]"

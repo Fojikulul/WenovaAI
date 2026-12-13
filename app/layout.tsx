@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import AccountButton from "@/components/AccountButton";
 import CookieNotice from "@/components/CookieNotice";
 import HeaderNav, { MobileNav } from "@/components/HeaderNav";
+import LogoMark from "@/components/LogoMark";
 import MotionProvider from "@/components/MotionProvider";
 import ThemeToggle from "@/components/ThemeToggle";
 import "./globals.css";
@@ -53,13 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               href="/"
               className="flex min-h-11 shrink-0 items-center gap-3 justify-self-start rounded-lg font-heading text-[1.4rem] font-bold tracking-tight text-heading sm:text-2xl"
             >
-              {/* Flat "W" mark. The app icons in app/ stay as they are. */}
-              <span
-                aria-hidden="true"
-                className="flex size-10 items-center justify-center rounded-xl border border-divider bg-background text-lg font-extrabold text-secondary shadow-sm"
-              >
-                W
-              </span>
+              <LogoMark className="h-9 w-10 shrink-0" />
               <span>
                 Wenova <span className="text-secondary">AI</span>
               </span>

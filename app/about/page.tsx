@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import HeroBackdrop from "@/components/HeroBackdrop";
 import { ExternalLinkIcon } from "@/components/icons";
 import { primaryButton, secondaryButton, textLink } from "@/components/ui";
 import Reveal from "./Reveal";
@@ -24,7 +23,6 @@ export default function AboutPage() {
   return (
     <div className="mx-auto w-full max-w-[1240px] px-4 pb-16 md:px-6">
       <section aria-labelledby="about-title" className="relative isolate py-10 text-center md:py-14">
-        <HeroBackdrop />
         <h1
           id="about-title"
           className="animate-fade-up text-[2.5rem] leading-[1.05] font-semibold tracking-tight md:text-[3.5rem]"
