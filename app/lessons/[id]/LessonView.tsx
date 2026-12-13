@@ -163,14 +163,14 @@ export default function LessonView({
 
             <motion.div variants={springIn}>
               <h3 className="mt-6 text-lg font-semibold">Example</h3>
-              <p className="mt-2 rounded-lg bg-surface px-4 py-3 text-lg">{lesson.example}</p>
+              <p className="mt-2 rounded-xl bg-surface px-4 py-3 text-lg">{lesson.example}</p>
             </motion.div>
 
             <motion.div variants={springIn}>
               <h3 className="mt-6 text-lg font-semibold">Common mistake</h3>
             </motion.div>
             <div className="mt-2 flex flex-col gap-3">
-              <motion.div variants={springIn} className="rounded-lg bg-mistake-bg px-4 py-3">
+              <motion.div variants={springIn} className="rounded-xl bg-mistake-bg px-4 py-3">
                 <p className="flex items-center gap-2 font-bold text-mistake-text">
                   <Icon>
                     <path d="M18 6 6 18" />

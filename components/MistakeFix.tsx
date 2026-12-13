@@ -199,7 +199,7 @@ export default function MistakeFix({
           {lesson && (
             <div>
               <p className="font-bold">Another example of this rule:</p>
-              <p className="mt-1 rounded-lg bg-surface px-4 py-3">{lesson.example}</p>
+              <p className="mt-1 rounded-xl bg-surface px-4 py-3">{lesson.example}</p>
             </div>
           )}
           {!applied && (

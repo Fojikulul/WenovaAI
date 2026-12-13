@@ -39,7 +39,7 @@ export function AccountPage({
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <div className={`${card} ${className}`}>
-      <div aria-hidden="true" className="h-1 bg-secondary" />
+      <div aria-hidden="true" className="h-[3px] bg-secondary" />
       <div className="p-5 md:p-6">{children}</div>
     </div>
   );

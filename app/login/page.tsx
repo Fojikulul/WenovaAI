@@ -35,7 +35,7 @@ async function LoginContent({ searchParams }: { searchParams: PageProps<"/login"
   return (
     <Card>
       {failed && (
-        <p role="alert" className="mb-5 rounded-lg bg-hint-bg px-4 py-3 font-bold text-hint-text">
+        <p role="alert" className="mb-5 rounded-xl bg-hint-bg px-4 py-3 font-bold text-hint-text">
           That confirmation link didn&apos;t work. It may have expired, or been opened on another
           device. Try signing in, or create your account again.
         </p>

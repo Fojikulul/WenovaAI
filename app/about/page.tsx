@@ -90,7 +90,7 @@ export default function AboutPage() {
         </Reveal>
 
         <Reveal className="overflow-hidden rounded-2xl border border-correct-border/40 bg-tag-bg shadow-sm">
-          <div aria-hidden="true" className="h-1 bg-secondary" />
+          <div aria-hidden="true" className="h-[3px] bg-secondary" />
           <div className="flex flex-col gap-4 p-6 md:p-8">
             <h2 className={heading}>Our promise</h2>
             <p className="text-xl leading-relaxed font-semibold text-heading md:text-2xl">

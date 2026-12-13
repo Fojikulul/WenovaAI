@@ -61,7 +61,7 @@ export default function LoginForm({ next, startMode }: { next: string; startMode
           .
         </p>
         {googleState.error && (
-          <p role="alert" className="mt-3 rounded-lg bg-mistake-bg px-4 py-3 font-bold text-mistake-text">
+          <p role="alert" className="mt-3 rounded-xl bg-mistake-bg px-4 py-3 font-bold text-mistake-text">
             {googleState.error}
           </p>
         )}
@@ -178,7 +178,7 @@ export default function LoginForm({ next, startMode }: { next: string; startMode
           )}
 
           {state.error && (
-            <p id="auth-error" role="alert" className="rounded-lg bg-mistake-bg px-4 py-3 font-bold text-mistake-text">
+            <p id="auth-error" role="alert" className="rounded-xl bg-mistake-bg px-4 py-3 font-bold text-mistake-text">
               {state.error}
             </p>
           )}
