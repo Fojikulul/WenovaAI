@@ -46,7 +46,7 @@ export default function AboutPage() {
             <p>
               In second grade, Vincent asked other kids to play with him at recess, but he
               couldn&apos;t say the words right. Everyone thought he was speaking gibberish, so he
-              sat alone next to a tree every day.
+              was left out, and he buried himself in schoolwork instead.
             </p>
             <p>
               When Vasyl first moved to the United States, he was mostly ignored. Between his life
