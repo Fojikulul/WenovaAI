@@ -158,8 +158,16 @@ export default function HeroHeadline() {
       </h1>
 
       <p className="mx-auto mt-3 max-w-xl animate-fade-up text-balance text-muted [animation-delay:160ms] md:text-lg">
-        <span className="block">
-          For everyone who asks <span className="font-bold text-heading">&ldquo;is my English correct?&rdquo;</span>
+        {/* The original tagline: a live green dot, then the question students ask. */}
+        <span className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+          <span aria-hidden="true" className="relative flex size-2.5 shrink-0">
+            <span className="absolute inline-flex size-full animate-ping rounded-full bg-secondary opacity-60 motion-reduce:hidden" />
+            <span className="relative inline-flex size-2.5 rounded-full bg-secondary" />
+          </span>
+          <span>A writing coach for everyone who asks</span>
+          <span className="rounded-md border border-divider bg-background px-2 font-mono text-[0.9375rem] text-heading md:text-base">
+            is my English correct?
+          </span>
         </span>
         {/* Its own line under the question. Phones skip it so the writing box stays on the first screen. */}
         <span className="mt-1.5 hidden text-base sm:block md:text-[1.0625rem]">
