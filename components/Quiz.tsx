@@ -229,10 +229,10 @@ function CountUp({ to }: { to: number }) {
 }
 
 const primaryButton =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 font-bold text-on-primary transition-colors hover:bg-primary-hover active:bg-primary-hover";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-bold text-on-primary transition-colors hover:bg-primary-hover active:bg-primary-hover";
 
 const outlineButton =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border-2 border-primary bg-background px-6 py-3 font-bold text-primary transition-colors hover:bg-surface";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-primary bg-background px-6 py-3 font-bold text-primary transition-colors hover:bg-surface";
 
 export default function Quiz({
   questions: bank,
@@ -360,7 +360,7 @@ export default function Quiz({
             {preview.options.map((option) => (
               <div
                 key={option}
-                className="flex min-h-12 items-center rounded-lg border-2 border-border bg-background px-4 py-2.5 text-lg"
+                className="flex min-h-12 items-center rounded-xl border-2 border-border bg-background px-4 py-2.5 text-lg"
               >
                 {option}
               </div>
@@ -678,7 +678,7 @@ export default function Quiz({
                   transition={{ duration: 0.4, delay: answered ? 0 : position * 0.05 }}
                   whileHover={answered ? undefined : { x: 4 }}
                   whileTap={answered ? undefined : { scale: 0.98 }}
-                  className={`flex min-h-12 w-full items-center gap-3 rounded-lg border-2 px-4 py-2.5 text-left text-lg transition-colors aria-disabled:cursor-default ${style}`}
+                  className={`flex min-h-12 w-full items-center gap-3 rounded-xl border-2 px-4 py-2.5 text-left text-lg transition-colors aria-disabled:cursor-default ${style}`}
                 >
                   <span className="flex-1">{option}</span>
                   {showCorrect && (

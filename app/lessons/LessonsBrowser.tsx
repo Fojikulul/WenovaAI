@@ -194,7 +194,7 @@ export default function LessonsBrowser({
   return (
     // "relative" keeps this above the hero's glow.
     <div className="relative">
-      <div className="flex flex-col gap-2 rounded-2xl border border-divider bg-surface p-2 shadow-sm lg:flex-row lg:items-center">
+      <div className="flex flex-col gap-2 rounded-[1.25rem] border border-divider bg-background p-2 shadow-sm lg:flex-row lg:items-center">
         <label className="flex min-h-12 flex-1 items-center gap-3 rounded-xl border border-border bg-background px-3 has-[input:focus-visible]:[outline:3px_solid_var(--ring)] has-[input:focus-visible]:outline-offset-2">
           <Icon className="text-muted">
             <circle cx="11" cy="11" r="8" />
@@ -351,7 +351,7 @@ export default function LessonsBrowser({
                       <div className="h-full">
                         <Link
                           href={`/lessons/${card.id}`}
-                          className="group relative flex h-full flex-col rounded-2xl border border-divider bg-background p-5 shadow-sm transition-[border-color,box-shadow,transform] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:border-primary hover:shadow-md active:scale-[0.98]"
+                          className="group relative flex h-full flex-col rounded-[1.25rem] border border-divider bg-background p-5 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_10px_24px_-14px_rgb(0_0_0/0.14)] transition-[border-color,box-shadow,transform] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:border-border hover:shadow-[0_1px_2px_rgb(0_0_0/0.05),0_18px_36px_-14px_rgb(0_0_0/0.2)] active:scale-[0.98]"
                         >
                           <span className="absolute top-4 right-4 text-muted transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:translate-x-[3px] group-hover:-translate-y-[3px]">
                             <Icon size={18}>

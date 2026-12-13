@@ -243,7 +243,7 @@ function plural(count: number, one: string, many = `${one}s`) {
 function Stat({ label, value, note, delay }: { label: string; value: string; note: string; delay: number }) {
   return (
     <li
-      className="animate-fade-up rounded-2xl border border-divider bg-background p-4 shadow-sm"
+      className="animate-fade-up rounded-[1.25rem] border border-divider bg-background p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_10px_24px_-14px_rgb(0_0_0/0.14)]"
       style={{ animationDelay: `${delay}ms` }}
     >
       <p className="text-muted">{label}</p>

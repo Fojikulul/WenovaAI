@@ -454,7 +454,7 @@ export default function EssayChecker({ lessons }: { lessons: Record<string, Less
           {error && (
             <div
               role="alert"
-              className="flex shrink-0 animate-pop gap-3 rounded-lg border-2 border-hint-border bg-hint-bg px-4 py-3 text-hint-text"
+              className="flex shrink-0 animate-pop gap-3 rounded-xl border border-hint-border bg-hint-bg px-4 py-3 text-hint-text"
             >
               <span className="mt-1">
                 <AlertIcon />
@@ -517,7 +517,7 @@ export default function EssayChecker({ lessons }: { lessons: Record<string, Less
         feedback.grade && (
           <motion.p
             variants={springIn}
-            className="flex items-center gap-2 rounded-lg border-2 border-correct-border bg-correct-bg px-4 py-3 font-bold text-correct-text"
+            className="flex items-center gap-2 rounded-xl border border-correct-border bg-correct-bg px-4 py-3 font-bold text-correct-text"
           >
             <CheckIcon />
             Nothing to fix. Great work!
@@ -544,7 +544,7 @@ export default function EssayChecker({ lessons }: { lessons: Record<string, Less
                   onClick={() => openMistake(index)}
                   whileHover={{ x: 4 }}
                   whileTap={{ scale: 0.98 }}
-                  className="flex w-full flex-col gap-1.5 rounded-lg border-2 border-divider p-3 text-left transition-colors hover:border-primary"
+                  className="flex w-full flex-col gap-1.5 rounded-xl border border-divider p-3 text-left transition-colors hover:border-primary"
                 >
                   <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                     <span className="flex items-center gap-2 font-bold whitespace-nowrap text-muted">

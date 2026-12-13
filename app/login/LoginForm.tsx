@@ -44,7 +44,7 @@ export default function LoginForm({ next, startMode }: { next: string; startMode
           type="submit"
           disabled={goingToGoogle}
           aria-describedby="google-terms"
-          className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-lg border-2 border-border bg-background px-5 py-2.5 font-bold text-text transition-colors hover:border-primary hover:bg-surface disabled:cursor-wait disabled:opacity-70"
+          className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full border border-divider bg-background shadow-sm px-5 py-2.5 font-bold text-text transition-colors hover:border-primary hover:bg-surface disabled:cursor-wait disabled:opacity-70"
         >
           <GoogleLogo />
           {goingToGoogle ? "Opening Google…" : "Continue with Google"}

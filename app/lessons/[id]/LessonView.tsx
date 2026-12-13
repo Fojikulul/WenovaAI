@@ -128,8 +128,8 @@ export default function LessonView({
     ) : null;
 
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-divider bg-background shadow-sm">
-      <div aria-hidden="true" className="h-1 shrink-0 bg-secondary" />
+    <div className="flex h-full flex-col overflow-hidden rounded-[1.25rem] border border-divider bg-background shadow-[0_1px_2px_rgb(0_0_0/0.04),0_16px_40px_-16px_rgb(0_0_0/0.14)]">
+      <div aria-hidden="true" className="h-[3px] shrink-0 bg-secondary" />
 
       <div className="grid min-h-0 flex-1 lg:grid-cols-2">
         <section
@@ -184,7 +184,7 @@ export default function LessonView({
               </motion.div>
               <motion.div
                 variants={springIn}
-                className="rounded-lg border-2 border-correct-border bg-correct-bg px-4 py-3"
+                className="rounded-xl border border-correct-border bg-correct-bg px-4 py-3"
               >
                 <p className="flex items-center gap-2 font-bold text-correct-text">
                   <Icon>

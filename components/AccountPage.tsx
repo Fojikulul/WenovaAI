@@ -22,13 +22,13 @@ export function AccountPage({
         <StageBand start="5rem" />
         <h1
           id="page-title"
-          className="animate-fade-up text-[2.25rem] leading-[1.1] font-semibold tracking-tight md:text-[2.75rem]"
+          className="animate-fade-up text-[2.25rem] leading-[1.1] font-extrabold tracking-[-0.035em] md:text-[2.75rem]"
         >
           <span className="text-secondary">
             {title}
           </span>
         </h1>
-        {intro && <p className="mt-3 animate-fade-up text-muted [animation-delay:80ms]">{intro}</p>}
+        {intro && <p className="mt-3 animate-fade-up text-balance text-text [animation-delay:80ms] md:text-lg">{intro}</p>}
       </section>
       {/* "relative" keeps this above the hero's glow. */}
       <div className="relative animate-fade-up [animation-delay:120ms]">{children}</div>

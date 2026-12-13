@@ -11,9 +11,9 @@ export const textLink =
   "font-bold text-secondary underline underline-offset-[3px] transition-colors hover:text-secondary-hover";
 
 export const inputClass =
-  "min-h-12 w-full rounded-lg border border-border bg-background px-3 text-lg text-text placeholder:text-muted aria-invalid:border-mistake-line";
+  "min-h-12 w-full rounded-xl border border-border bg-background px-3.5 text-lg text-text placeholder:text-muted aria-invalid:border-mistake-line";
 
 export const labelClass = "font-bold text-heading";
 
 export const card =
-  "overflow-hidden rounded-2xl border border-divider bg-background shadow-sm";
+  "overflow-hidden rounded-[1.25rem] border border-divider bg-background shadow-[0_1px_2px_rgb(0_0_0/0.04),0_16px_40px_-16px_rgb(0_0_0/0.14)]";

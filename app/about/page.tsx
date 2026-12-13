@@ -27,13 +27,13 @@ export default function AboutPage() {
         <StageBand start="1.5rem" />
         <h1
           id="about-title"
-          className="animate-fade-up text-[2.5rem] leading-[1.05] font-semibold tracking-tight md:text-[3.5rem]"
+          className="animate-fade-up text-[2.5rem] leading-[1.05] font-extrabold tracking-[-0.035em] md:text-[3.5rem]"
         >
           <span className="text-secondary">
             About Wenova
           </span>
         </h1>
-        <p className="mx-auto mt-4 max-w-[34ch] animate-fade-up text-xl text-muted [animation-delay:100ms] md:text-2xl">
+        <p className="mx-auto mt-4 max-w-[34ch] animate-fade-up text-xl text-balance text-text [animation-delay:100ms] md:text-2xl">
           Wenova will always answer you, patiently and kindly, as many times as you need.
         </p>
       </section>
