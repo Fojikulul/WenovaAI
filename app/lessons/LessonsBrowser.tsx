@@ -209,12 +209,6 @@ export default function LessonsBrowser({
             placeholder="Search lessons, like “past”…"
             className="min-w-0 flex-1 bg-transparent py-2 text-text placeholder:text-muted focus-visible:outline-none"
           />
-          <kbd
-            aria-hidden="true"
-            className="hidden rounded-md border border-divider px-2 font-mono text-base leading-6 text-muted sm:inline"
-          >
-            /
-          </kbd>
         </label>
         <PillTabs tabs={tabs} selected={filter} onSelect={setFilter} idPrefix="lessons" label="Filter lessons" />
         {/* CSS hover, not Motion's whileHover: a Motion hover can stay stuck after coming back to the page. */}
