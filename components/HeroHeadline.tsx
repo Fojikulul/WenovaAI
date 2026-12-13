@@ -159,7 +159,7 @@ export default function HeroHeadline() {
 
       <p className="mx-auto mt-3 max-w-xl animate-fade-up text-balance text-muted [animation-delay:160ms] md:text-lg">
         {/* The original tagline: a live green dot, then the question students ask. */}
-        <span className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+        <span className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5 font-semibold text-heading">
           <span aria-hidden="true" className="relative flex size-2.5 shrink-0">
             <span className="absolute inline-flex size-full animate-ping rounded-full bg-secondary opacity-60 motion-reduce:hidden" />
             <span className="relative inline-flex size-2.5 rounded-full bg-secondary" />
@@ -170,7 +170,7 @@ export default function HeroHeadline() {
           </span>
         </span>
         {/* Its own line under the question. Phones skip it so the writing box stays on the first screen. */}
-        <span className="mt-1.5 hidden text-base sm:block md:text-[1.0625rem]">
+        <span className="mt-2.5 hidden text-base sm:block md:text-[1.0625rem]">
           Paste your essay, fix mistakes with teacher-style notes, and practice the rules.
         </span>
       </p>
