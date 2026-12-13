@@ -1,7 +1,6 @@
 import { getLessons } from "@/app/lessons/lesson";
 import HeroHeadline from "@/components/HeroHeadline";
 import HeroPill from "@/components/HeroPill";
-import HowItWorks from "@/components/HowItWorks";
 import EssayChecker from "./EssayChecker";
 
 export default function CheckerScreen() {
@@ -20,7 +19,6 @@ export default function CheckerScreen() {
           <span className="font-normal whitespace-nowrap text-muted"> · 2027</span>
         </HeroPill>
         <HeroHeadline />
-        <HowItWorks />
       </section>
 
       {/* "relative" keeps this above the hero's glow. */}
