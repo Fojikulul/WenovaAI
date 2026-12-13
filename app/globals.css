@@ -3,6 +3,8 @@
 /* Minimal theme: warm off-white page, white cards, near-black ink, one green accent. */
 :root {
   --canvas: #f6f5f1; /* page behind the cards */
+  --canvas-top: #fcfbf8; /* the page fades from this at the top down to --canvas */
+  --stage: #edebe4; /* band behind the lower half of the home card */
   --background: #ffffff; /* cards, inputs, menus */
   --surface: #f2f1ec;
   --text: #2b2b28;
@@ -53,6 +55,8 @@
 
 [data-theme="dark"] {
   --canvas: #0f0f0e;
+  --canvas-top: #1a1a18;
+  --stage: #090908;
   --background: #171716;
   --surface: #1f1f1d;
   --text: #e6e4de;
@@ -65,9 +69,9 @@
   --primary: #f4f3ee;
   --primary-hover: #d9d7d0;
   --on-primary: #121211;
-  --logo-ink-1: #f4f3ee;
-  --logo-ink-2: #c9c6bd;
-  --logo-ink-3: #dedbd3;
+  --logo-ink-1: #9c9a93;
+  --logo-ink-2: #6b6964;
+  --logo-ink-3: #83817a;
   --logo-green-1: #5fd49d;
   --logo-green-2: #2f9e69;
   --logo-green-3: #45b882;
@@ -98,6 +102,7 @@
 
 @theme inline {
   --color-canvas: var(--canvas);
+  --color-stage: var(--stage);
   --color-background: var(--background);
   --color-surface: var(--surface);
   --color-text: var(--text);
@@ -285,7 +290,8 @@
 
 @layer base {
   body {
-    background: var(--canvas);
+    /* Soft shading from the top for depth: lighter by day, a touch lifted at night. */
+    background: linear-gradient(to bottom, var(--canvas-top), var(--canvas) 34rem) no-repeat, var(--canvas);
     color: var(--text);
     font-size: 1rem;
     line-height: 1.6;
