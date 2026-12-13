@@ -157,8 +157,13 @@ export default function HeroHeadline() {
         </span>
       </h1>
 
-      <p className="mx-auto mt-4 max-w-3xl animate-fade-up text-balance text-heading [animation-delay:160ms] md:text-lg">
-        {/* The original tagline: a live green dot, then the question students ask. */}
+      {/* The subtitle sits right under the headline, sized as its partner. */}
+      <p className="mx-auto mt-3 max-w-[36rem] animate-fade-up text-[1.0625rem] leading-relaxed text-balance text-text [animation-delay:120ms] md:text-xl">
+        Paste your essay, fix mistakes with teacher-style notes, and practice the rules.
+      </p>
+
+      {/* The original tagline: a live green dot, then the question students ask. */}
+      <p className="mx-auto mt-5 w-fit max-w-full animate-fade-up [animation-delay:200ms] md:text-lg">
         <span className="inline-flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1.5 rounded-[1.25rem] border border-divider bg-background px-4 py-1.5 font-semibold text-heading shadow-sm sm:flex-nowrap sm:rounded-full sm:whitespace-nowrap">
           <span aria-hidden="true" className="relative flex size-2.5 shrink-0">
             <span className="absolute inline-flex size-full animate-ping rounded-full bg-secondary opacity-60 motion-reduce:hidden" />
@@ -168,10 +173,6 @@ export default function HeroHeadline() {
           <span className="rounded-md border border-divider bg-surface px-2 font-mono text-[0.9375rem] text-heading md:text-base">
             is my English correct?
           </span>
-        </span>
-        {/* Its own line under the question. Phones skip it so the writing box stays on the first screen. */}
-        <span className="mt-3 hidden text-base font-medium text-heading sm:block md:text-[1.0625rem]">
-          Paste your essay, fix mistakes with teacher-style notes, and practice the rules.
         </span>
       </p>
 
