@@ -57,7 +57,7 @@ const primaryButton =
 const secondaryButton =
   "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-primary bg-background px-[22px] py-[10px] font-bold text-primary transition-colors hover:bg-surface";
 const smallButton =
-  "inline-flex h-8 items-center gap-1.5 rounded-md border border-divider bg-surface px-2.5 text-base font-bold text-primary transition-colors hover:border-primary";
+  "inline-flex h-8 items-center gap-1.5 rounded-full border border-divider bg-background px-2.5 text-base font-bold text-primary transition-colors hover:border-primary";
 const startButton =
   "pointer-events-auto inline-flex min-h-11 items-center gap-2 rounded-full border border-divider bg-background px-4 shadow-sm font-bold text-primary transition-colors hover:border-primary hover:bg-surface";
 const paneTitle = "text-lg leading-snug font-semibold md:text-xl";
@@ -104,42 +104,6 @@ function saveRuled(on: boolean) {
     // Storage blocked: it still changes for this page view.
   }
   window.dispatchEvent(new Event(RULED_CHANGED));
-}
-
-// A small ring in the writing box's corner: how much of the character limit is used.
-function CharMeter({ length }: { length: number }) {
-  const share = Math.min(length / MAX_LENGTH, 1);
-  const over = length > MAX_LENGTH;
-  const near = length >= NEAR_LIMIT;
-  const left = MAX_LENGTH - length;
-  const r = 9;
-  const ring = 2 * Math.PI * r;
-  const color = over ? "var(--mistake-line)" : near ? "var(--hint-border)" : "var(--secondary)";
-  return (
-    <span className="mr-auto inline-flex items-center gap-1.5 pl-1 text-sm text-muted" aria-hidden="true">
-      <svg width="22" height="22" viewBox="0 0 22 22" className="-rotate-90">
-        <circle cx="11" cy="11" r={r} fill="none" stroke="var(--divider)" strokeWidth="2.5" />
-        <circle
-          cx="11"
-          cy="11"
-          r={r}
-          fill="none"
-          stroke={color}
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          strokeDasharray={ring}
-          strokeDashoffset={ring * (1 - share)}
-          className="transition-[stroke-dashoffset] duration-300"
-        />
-      </svg>
-      {/* The number shows once there's text: "120 left", or how many over. */}
-      {length > 0 && (
-        <span className={over ? "font-bold text-mistake-text" : near ? "font-bold text-hint-text" : undefined}>
-          {over ? `${(-left).toLocaleString("en-US")} over` : `${left.toLocaleString("en-US")} left`}
-        </span>
-      )}
-    </span>
-  );
 }
 
 function CenteredState({ icon, title, children }: { icon: ReactNode; title: string; children?: ReactNode }) {
@@ -426,22 +390,6 @@ export default function EssayChecker({ lessons }: { lessons: Record<string, Less
               checking ? "bg-surface" : "bg-background"
             }`}
           >
-            <div className="flex min-h-10 shrink-0 items-center justify-end gap-2 px-2 pt-2">
-              {!checking && <CharMeter length={length} />}
-              {!checking && text !== "" && (
-                <button type="button" onClick={clear} className={smallButton}>
-                  <XIcon size={16} />
-                  Clear
-                </button>
-              )}
-              {!checking && text === "" && clearedText !== null && (
-                <button type="button" onClick={undoClear} className={smallButton}>
-                  <UndoIcon size={16} />
-                  Undo clear
-                </button>
-              )}
-            </div>
-
             <div className="relative flex min-h-0 flex-1 flex-col">
               {/* Notebook margin line. */}
               {ruled && (
@@ -493,7 +441,7 @@ export default function EssayChecker({ lessons }: { lessons: Record<string, Less
                 // Locked while checking, so the highlights match the text that was sent.
                 readOnly={checking}
                 aria-describedby="essay-counter essay-too-long"
-                className={`block w-full flex-1 resize-none bg-transparent pt-1 pr-4 pb-3 text-lg leading-[1.7] text-text focus-visible:outline-none ${ruled ? "notebook-lines pl-12" : "pl-4"}`}
+                className={`block w-full flex-1 resize-none bg-transparent pt-3 pr-4 pb-3 text-lg leading-[1.7] text-text focus-visible:outline-none ${ruled ? "notebook-lines pl-12" : "pl-4"}`}
               />
             </div>
           </div>
@@ -726,21 +674,36 @@ export default function EssayChecker({ lessons }: { lessons: Record<string, Less
       </>
     ) : (
       <>
-        <p
-          id="essay-counter"
-          className={nearLimit ? "font-bold text-hint-text" : "text-muted"}
-        >
-          {text.trim() === "" ? (
-            // Says why "Check my writing" is greyed out, so it doesn't look broken.
-            `Add your writing above to check it · up to ${MAX_LENGTH.toLocaleString("en-US")} characters`
-          ) : (
-            <>
-              {plural(countWords(text), "word")} · {length.toLocaleString("en-US")} /{" "}
-              {MAX_LENGTH.toLocaleString("en-US")} characters
-              {nearLimit && !tooLong && " · Almost at the limit"}
-            </>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <p
+            id="essay-counter"
+            className={nearLimit ? "font-bold text-hint-text" : "text-muted"}
+          >
+            {text.trim() === "" ? (
+              // Says why "Check my writing" is greyed out, so it doesn't look broken.
+              `Add your writing above to check it · up to ${MAX_LENGTH.toLocaleString("en-US")} characters`
+            ) : (
+              <>
+                {plural(countWords(text), "word")} · {length.toLocaleString("en-US")} /{" "}
+                {MAX_LENGTH.toLocaleString("en-US")} characters
+                {nearLimit && !tooLong && " · Almost at the limit"}
+              </>
+            )}
+          </p>
+          {/* Clear and Undo sit here, so the writing box has no empty row above the text. */}
+          {!checking && text !== "" && (
+            <button type="button" onClick={clear} className={smallButton}>
+              <XIcon size={16} />
+              Clear
+            </button>
           )}
-        </p>
+          {!checking && text === "" && clearedText !== null && (
+            <button type="button" onClick={undoClear} className={smallButton}>
+              <UndoIcon size={16} />
+              Undo clear
+            </button>
+          )}
+        </div>
         {/* Not a submit button: a click on "Edit my writing" in the same spot could send the essay again. */}
         <button
           key="check"
