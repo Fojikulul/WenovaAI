@@ -159,7 +159,8 @@ export default function HeroHeadline() {
 
       {/* The subtitle sits right under the headline, sized as its partner. */}
       <p className="mx-auto mt-3 max-w-[36rem] animate-fade-up text-[1.0625rem] leading-relaxed text-balance text-text [animation-delay:120ms] md:text-xl">
-        Paste your essay, fix mistakes with teacher-style notes, and practice the rules.
+        Paste your essay, fix mistakes with <span className="whitespace-nowrap">teacher-style</span> notes,
+        and practice the rules.
       </p>
 
       {/* The original tagline: a live green dot, then the question students ask. */}
