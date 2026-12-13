@@ -158,8 +158,13 @@ export default function HeroHeadline() {
       </h1>
 
       <p className="mx-auto mt-3 max-w-xl animate-fade-up text-balance text-muted [animation-delay:160ms] md:text-lg">
-        For everyone who asks <span className="font-bold text-heading">&ldquo;is my English correct?&rdquo;</span>
-        <span className="hidden sm:inline"> Paste your essay, fix mistakes with teacher-style notes, and practice the rules.</span>
+        <span className="block">
+          For everyone who asks <span className="font-bold text-heading">&ldquo;is my English correct?&rdquo;</span>
+        </span>
+        {/* Its own line under the question. Phones skip it so the writing box stays on the first screen. */}
+        <span className="mt-1.5 hidden text-base sm:block md:text-[1.0625rem]">
+          Paste your essay, fix mistakes with teacher-style notes, and practice the rules.
+        </span>
       </p>
 
       {/* Without JavaScript nothing would type, so show the finished text. */}
