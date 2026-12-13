@@ -194,7 +194,7 @@ export default function LessonsBrowser({
   return (
     // "relative" keeps this above the hero's glow.
     <div className="relative">
-      <div className="flex flex-col gap-2 rounded-2xl border border-divider bg-surface p-2 shadow-sm lg:flex-row lg:items-center">
+      <div className="flex flex-col gap-2 rounded-[1.25rem] border border-divider bg-background p-2 shadow-sm lg:flex-row lg:items-center">
         <label className="flex min-h-12 flex-1 items-center gap-3 rounded-xl border border-border bg-background px-3 has-[input:focus-visible]:[outline:3px_solid_var(--ring)] has-[input:focus-visible]:outline-offset-2">
           <Icon className="text-muted">
             <circle cx="11" cy="11" r="8" />
@@ -209,19 +209,13 @@ export default function LessonsBrowser({
             placeholder="Search lessons, like “past”…"
             className="min-w-0 flex-1 bg-transparent py-2 text-text placeholder:text-muted focus-visible:outline-none"
           />
-          <kbd
-            aria-hidden="true"
-            className="hidden rounded-md border border-divider px-2 font-mono text-base leading-6 text-muted sm:inline"
-          >
-            /
-          </kbd>
         </label>
         <PillTabs tabs={tabs} selected={filter} onSelect={setFilter} idPrefix="lessons" label="Filter lessons" />
         {/* CSS hover, not Motion's whileHover: a Motion hover can stay stuck after coming back to the page. */}
         <button
           type="button"
           onClick={pickOne}
-          className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border-2 border-primary bg-background px-4 font-bold text-primary transition-[background-color,transform] hover:bg-surface active:scale-[0.97]"
+          className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-primary bg-background px-5 font-bold text-primary transition-[background-color,transform] hover:bg-surface active:scale-[0.97]"
         >
           <span className="transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:rotate-180">
             <Icon>
@@ -325,7 +319,7 @@ export default function LessonsBrowser({
               >
                 <h2 id={`section-${section.id}`} className="flex items-center gap-2 text-2xl font-semibold">
                   {section.title}
-                  <span aria-hidden="true" className="size-2 rounded-full bg-logo-green" />
+                  <span aria-hidden="true" className="size-2 rounded-full bg-secondary" />
                   <span className="rounded-lg border border-divider px-2 text-base leading-7 font-bold text-muted">
                     <span className="sr-only">: </span>
                     {section.cards.length}
@@ -351,7 +345,7 @@ export default function LessonsBrowser({
                       <div className="h-full">
                         <Link
                           href={`/lessons/${card.id}`}
-                          className="group relative flex h-full flex-col rounded-2xl border border-divider bg-background p-5 shadow-sm transition-[border-color,box-shadow,transform] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:border-primary hover:shadow-md active:scale-[0.98]"
+                          className="group relative flex h-full flex-col rounded-[1.25rem] border border-divider bg-background p-5 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_10px_24px_-14px_rgb(0_0_0/0.14)] transition-[border-color,box-shadow,transform] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:border-border hover:shadow-[0_1px_2px_rgb(0_0_0/0.05),0_18px_36px_-14px_rgb(0_0_0/0.2)] active:scale-[0.98]"
                         >
                           <span className="absolute top-4 right-4 text-muted transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:translate-x-[3px] group-hover:-translate-y-[3px]">
                             <Icon size={18}>

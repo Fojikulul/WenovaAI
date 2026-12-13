@@ -28,7 +28,7 @@ const MASTERY_STYLE: Record<MasteryLevel, string> = {
   learning: "bg-hint-bg text-hint-text",
   practicing: "bg-primary/10 text-primary",
   passed: "bg-correct-bg text-correct-text",
-  mastered: "bg-linear-to-r from-primary to-secondary text-on-primary",
+  mastered: "bg-secondary text-on-secondary",
 };
 
 export function MasteryBadge({ level, delay = 0 }: { level: MasteryLevel; delay?: number }) {

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import HeroBackdrop from "@/components/HeroBackdrop";
 import { ExternalLinkIcon } from "@/components/icons";
 import { primaryButton, secondaryButton, textLink } from "@/components/ui";
 import Reveal from "./Reveal";
+import StageBand from "@/components/StageBand";
 
 const DESCRIPTION =
   "Why we built Wenova: a patient writing coach for students learning English, made by students who learned it the hard way.";
@@ -23,17 +23,17 @@ const heading = "text-2xl leading-tight font-semibold tracking-tight md:text-3xl
 export default function AboutPage() {
   return (
     <div className="mx-auto w-full max-w-[1240px] px-4 pb-16 md:px-6">
-      <section aria-labelledby="about-title" className="relative isolate py-10 text-center md:py-14">
-        <HeroBackdrop />
+      <section aria-labelledby="about-title" className="relative py-10 text-center md:py-14">
+        <StageBand start="1.5rem" />
         <h1
           id="about-title"
-          className="animate-fade-up text-[2.5rem] leading-[1.05] font-semibold tracking-tight md:text-[3.5rem]"
+          className="animate-fade-up text-[2.5rem] leading-[1.05] font-extrabold tracking-[-0.035em] md:text-[3.5rem]"
         >
-          <span className="bg-linear-to-r from-heading to-secondary bg-clip-text pb-1 text-transparent">
+          <span className="text-secondary">
             About Wenova
           </span>
         </h1>
-        <p className="mx-auto mt-4 max-w-[34ch] animate-fade-up text-xl text-muted [animation-delay:100ms] md:text-2xl">
+        <p className="mx-auto mt-4 max-w-[34ch] animate-fade-up text-xl text-balance text-text [animation-delay:100ms] md:text-2xl">
           Wenova will always answer you, patiently and kindly, as many times as you need.
         </p>
       </section>
@@ -42,7 +42,7 @@ export default function AboutPage() {
         <Reveal className="flex flex-col gap-4">
           <h2 className={heading}>Why we built it</h2>
           <p>None of us grew up speaking English. We learned it the hard way.</p>
-          <div className="flex flex-col gap-4 [&>p]:border-l-4 [&>p]:border-logo-green/60 [&>p]:pl-4">
+          <div className="flex flex-col gap-4 [&>p]:border-l-4 [&>p]:border-secondary/50 [&>p]:pl-4">
             <p>
               In second grade, Vincent asked other kids to play with him at recess, but he
               couldn&apos;t say the words right. Everyone thought he was speaking gibberish, so he
@@ -90,7 +90,7 @@ export default function AboutPage() {
         </Reveal>
 
         <Reveal className="overflow-hidden rounded-2xl border border-correct-border/40 bg-tag-bg shadow-sm">
-          <div aria-hidden="true" className="h-1 bg-linear-to-r from-primary to-logo-green" />
+          <div aria-hidden="true" className="h-[3px] bg-secondary" />
           <div className="flex flex-col gap-4 p-6 md:p-8">
             <h2 className={heading}>Our promise</h2>
             <p className="text-xl leading-relaxed font-semibold text-heading md:text-2xl">

@@ -3,6 +3,8 @@
 > These rules override `MASTER.md` for the Essay Checker only. Everything not listed here
 > follows `MASTER.md`. CLAUDE.md still wins over both.
 
+**2026-12-12 (Johnny, branch feature/minimal-redesign):** minimal restyle. Warm off-white page (`--canvas`), white cards, near-black buttons, one green accent, Plus Jakarta Sans headings, flat "W" logo, phone nav on its own row, dotted hero backdrop (no grid, no paper sheet), example fixes as a row of chips under the headline (two on phones), slim cookie bar, and a hint in the counter while the box is empty. Older notes below still describe the layout.
+
 First decided by Vasyl on 2026-10-18; redesigned on 2026-10-20 after the reference design
 humanizemax.ai (light and dark theme). See AI_LOG.md.
 
@@ -21,7 +23,7 @@ humanizemax.ai (light and dark theme). See AI_LOG.md.
   (`components/HeroHeadline.tsx`, changed by Johnny on 2026-10-21 with Vasyl's OK; under
   400px wide the headline is 32px so "English" and its check fit). Behind it: a faint grid and a soft
   green and blue glow (`components/HeroBackdrop.tsx`). From 1280px up, four tilted mistake
-  stickers float around it (`components/MistakeStickers.tsx`).
+  stickers float around it (removed 2026-12-13: the hero is just the award pill, headline and tagline).
 - **Width:** up to 1240px. Page side padding 16px, 24px from 768px.
 - **From 1024px up, editing:** the screen is exactly the window's height under the header
   (`--header-height`). The hero takes what it needs and the card fills the rest, so the page

@@ -21,7 +21,7 @@ export default function PrivacyPage() {
         </li>
         <li>
           Your current draft is kept only in your browser tab (sessionStorage) and is deleted when you
-          close the tab. Your light or dark theme choice, and which quiz questions you&apos;ve
+          close the tab. Your light or dark theme choice, whether the writing box shows ruled lines, and which quiz questions you&apos;ve
           already had (so a retake gives new ones), are kept on your device.
         </li>
         <li>We don&apos;t use ads, analytics or tracking cookies.</li>

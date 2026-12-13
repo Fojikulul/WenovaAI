@@ -189,7 +189,7 @@ async function ProgressContent() {
                 <ul className="mt-3 flex flex-col gap-2">
                   {lines.map((line) => (
                     <li key={line} className="flex gap-3">
-                      <span aria-hidden="true" className="mt-[calc(0.8em-0.25rem)] size-2 shrink-0 rounded-full bg-logo-green" />
+                      <span aria-hidden="true" className="mt-[calc(0.8em-0.25rem)] size-2 shrink-0 rounded-full bg-secondary" />
                       <span>{line}</span>
                     </li>
                   ))}
@@ -243,7 +243,7 @@ function plural(count: number, one: string, many = `${one}s`) {
 function Stat({ label, value, note, delay }: { label: string; value: string; note: string; delay: number }) {
   return (
     <li
-      className="animate-fade-up rounded-2xl border border-divider bg-background p-4 shadow-sm"
+      className="animate-fade-up rounded-[1.25rem] border border-divider bg-background p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_10px_24px_-14px_rgb(0_0_0/0.14)]"
       style={{ animationDelay: `${delay}ms` }}
     >
       <p className="text-muted">{label}</p>
@@ -277,7 +277,7 @@ function PathRow({
     <li className="flex flex-col gap-3 rounded-xl border border-divider p-4 sm:flex-row sm:items-center">
       <span
         aria-hidden="true"
-        className="flex size-9 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-primary to-logo-green font-bold text-on-primary"
+        className="flex size-9 shrink-0 items-center justify-center rounded-full bg-secondary font-bold text-on-secondary"
       >
         {number}
       </span>
@@ -317,7 +317,7 @@ function GoalBar({ minutes, goal }: { minutes: number; goal: number }) {
         className="mt-2 h-3 overflow-hidden rounded-full bg-divider"
       >
         <div
-          className="h-full origin-left animate-grow rounded-full bg-linear-to-r from-primary to-logo-green"
+          className="h-full origin-left animate-grow rounded-full bg-secondary"
           style={{ width: `${share * 100}%` }}
         />
       </div>

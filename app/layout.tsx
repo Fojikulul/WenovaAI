@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import { Atkinson_Hyperlegible_Next, Bricolage_Grotesque } from "next/font/google";
-import Image from "next/image";
+import { Atkinson_Hyperlegible_Next, Plus_Jakarta_Sans } from "next/font/google";
 import Link from "next/link";
 import { Suspense } from "react";
 import AccountButton from "@/components/AccountButton";
 import CookieNotice from "@/components/CookieNotice";
-import HeaderNav, { MobileMenu } from "@/components/HeaderNav";
+import HeaderNav, { MobileNav } from "@/components/HeaderNav";
+import LogoMark from "@/components/LogoMark";
 import MotionProvider from "@/components/MotionProvider";
 import ThemeToggle from "@/components/ThemeToggle";
 import "./globals.css";
 
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin", "latin-ext"],
 });
 
@@ -39,7 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${bricolage.variable} ${atkinson.variable} h-full antialiased`}
+      className={`${jakarta.variable} ${atkinson.variable} h-full antialiased`}
     >
       <head>
         {/* suppressHydrationWarning: some antivirus programs add their own <script> here. */}
@@ -48,42 +48,34 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       {/* suppressHydrationWarning: extensions like Grammarly add attributes to <body>. */}
       <body suppressHydrationWarning className="flex min-h-full flex-col">
         <MotionProvider>
-        <header className="sticky top-0 z-20 border-b border-divider bg-background/90 backdrop-blur">
-          <div className="mx-auto grid w-full max-w-[1240px] grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 py-2 md:px-6">
+        <header className="sticky top-0 z-20 border-b border-divider bg-canvas/90 backdrop-blur">
+          <div className="mx-auto grid w-full max-w-[1240px] grid-cols-[1fr_auto] items-center gap-2 px-4 py-2 md:grid-cols-[1fr_auto_1fr] md:px-6 lg:h-16">
             <Link
               href="/"
-              className="flex min-h-11 shrink-0 items-center gap-3 justify-self-start rounded-lg font-heading text-2xl font-bold text-heading sm:text-[1.75rem] lg:text-[2rem]"
+              className="flex min-h-11 shrink-0 items-center gap-3 justify-self-start rounded-lg font-heading text-[1.4rem] font-bold tracking-tight text-heading sm:text-2xl"
             >
-              <Image
-                src="/logo.png"
-                alt=""
-                width={176}
-                height={168}
-                loading="eager"
-                // unoptimized: the optimizer's lossy re-save made the see-through edge look rough.
-                unoptimized
-                className="h-11 w-auto sm:-my-1 sm:h-14"
-              />
-              <span className="sr-only sm:not-sr-only">
-                Wenova <span className="-ml-[0.12em] text-secondary">AI</span>
+              <LogoMark className="h-9 w-10 shrink-0" />
+              <span>
+                Wenova <span className="text-secondary">AI</span>
               </span>
             </Link>
             <HeaderNav />
             {/* AccountButton reads the login cookie, so it waits in <Suspense>. */}
             <div className="flex items-center gap-2 justify-self-end">
-              <MobileMenu />
               <Suspense fallback={null}>
                 <AccountButton />
               </Suspense>
               <ThemeToggle />
             </div>
           </div>
+          {/* Phones: the three pages sit on their own row instead of a menu button. */}
+          <MobileNav />
         </header>
-        {/* overflow-x-clip: the hero's full-width backdrop can never make
-            the page scroll sideways. */}
-        <main className="flex-1 overflow-x-clip">{children}</main>
+        {/* overflow-clip: the full-width stage band (components/StageBand.tsx) can never make
+            the page scroll sideways, and it stops at the footer. */}
+        <main className="flex-1 overflow-clip">{children}</main>
         {/* Exactly --footer-height tall from 1024px up (see globals.css). */}
-        <footer className="border-t border-divider text-muted">
+        <footer className="border-t border-divider text-base text-muted">
           <div className="mx-auto flex min-h-11 w-full max-w-[1240px] flex-wrap items-center justify-between gap-x-6 px-4 md:px-6 lg:h-11">
             <p>Wenova AI</p>
             <nav aria-label="Footer">

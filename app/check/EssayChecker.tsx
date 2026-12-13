@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, type Variants } from "motion/react";
-import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import GradeCard from "@/components/GradeCard";
 import HighlightedText, { locateMistakes, withFixes } from "@/components/HighlightedText";
 import {
@@ -10,6 +10,7 @@ import {
   ClipboardIcon,
   ExternalLinkIcon,
   FileTextIcon,
+  LinesIcon,
   PencilIcon,
   UndoIcon,
   UploadIcon,
@@ -52,13 +53,13 @@ function loadDraft(): string {
 }
 
 const primaryButton =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 font-bold text-on-primary transition-colors hover:bg-primary-hover active:bg-primary-hover aria-disabled:cursor-not-allowed aria-disabled:opacity-60 aria-disabled:hover:bg-primary";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-bold text-on-primary transition-colors hover:bg-primary-hover active:bg-primary-hover aria-disabled:cursor-not-allowed aria-disabled:opacity-60 aria-disabled:hover:bg-primary";
 const secondaryButton =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border-2 border-primary bg-background px-[22px] py-[10px] font-bold text-primary transition-colors hover:bg-surface";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-primary bg-background px-[22px] py-[10px] font-bold text-primary transition-colors hover:bg-surface";
 const smallButton =
-  "inline-flex h-8 items-center gap-1.5 rounded-md border border-divider bg-surface px-2.5 text-base font-bold text-primary transition-colors hover:border-primary";
+  "inline-flex h-8 items-center gap-1.5 rounded-full border border-divider bg-background px-2.5 text-base font-bold text-primary transition-colors hover:border-primary";
 const startButton =
-  "pointer-events-auto inline-flex min-h-11 items-center gap-2 rounded-lg border border-dashed border-border bg-background px-4 font-bold text-primary transition-colors hover:border-primary hover:bg-surface";
+  "pointer-events-auto inline-flex min-h-11 items-center gap-2 rounded-full border border-divider bg-background px-4 shadow-sm font-bold text-primary transition-colors hover:border-primary hover:bg-surface";
 const paneTitle = "text-lg leading-snug font-semibold md:text-xl";
 
 const springIn: Variants = {
@@ -73,6 +74,36 @@ function countWords(text: string) {
 
 function plural(count: number, word: string) {
   return `${count.toLocaleString("en-US")} ${word}${count === 1 ? "" : "s"}`;
+}
+
+// "Ruled" notebook lines in the writing box. On by default; the choice is kept in this browser.
+const RULED_KEY = "wenova-ruled";
+const RULED_CHANGED = "wenova-ruled-change";
+
+function subscribeRuled(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  window.addEventListener(RULED_CHANGED, onChange);
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener(RULED_CHANGED, onChange);
+  };
+}
+
+function readRuled() {
+  try {
+    return localStorage.getItem(RULED_KEY) !== "off";
+  } catch {
+    return true;
+  }
+}
+
+function saveRuled(on: boolean) {
+  try {
+    localStorage.setItem(RULED_KEY, on ? "on" : "off");
+  } catch {
+    // Storage blocked: it still changes for this page view.
+  }
+  window.dispatchEvent(new Event(RULED_CHANGED));
 }
 
 function CenteredState({ icon, title, children }: { icon: ReactNode; title: string; children?: ReactNode }) {
@@ -110,6 +141,7 @@ type Status = "editing" | "checking" | "results";
 
 export default function EssayChecker({ lessons }: { lessons: Record<string, LessonInfo> }) {
   const [text, setText] = useState("");
+  const ruled = useSyncExternalStore(subscribeRuled, readRuled, () => true);
   const [status, setStatus] = useState<Status>("editing");
   const [error, setError] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
@@ -330,9 +362,25 @@ export default function EssayChecker({ lessons }: { lessons: Record<string, Less
       <Pane
         titleId="writing-title"
         title={
-          <h2 id="writing-title" className={paneTitle}>
-            <label htmlFor="essay">Your writing</label>
-          </h2>
+          <div className="flex w-full items-center gap-3">
+            <h2 id="writing-title" className={paneTitle}>
+              <label htmlFor="essay">Your writing</label>
+            </h2>
+            <button
+              type="button"
+              aria-pressed={ruled}
+              onClick={() => saveRuled(!ruled)}
+              className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 text-base font-bold transition-colors ${
+                ruled
+                  ? "border-divider bg-surface text-heading"
+                  : "border-dashed border-border bg-background text-muted hover:text-heading"
+              }`}
+            >
+              <LinesIcon size={16} />
+              Ruled
+              <span className="sr-only"> lines</span>
+            </button>
+          </div>
         }
         className="flex border-b border-divider lg:border-r lg:border-b-0"
       >
@@ -342,22 +390,11 @@ export default function EssayChecker({ lessons }: { lessons: Record<string, Less
               checking ? "bg-surface" : "bg-background"
             }`}
           >
-            <div className="flex min-h-10 shrink-0 items-center justify-end gap-2 px-2 pt-2">
-              {!checking && text !== "" && (
-                <button type="button" onClick={clear} className={smallButton}>
-                  <XIcon size={16} />
-                  Clear
-                </button>
-              )}
-              {!checking && text === "" && clearedText !== null && (
-                <button type="button" onClick={undoClear} className={smallButton}>
-                  <UndoIcon size={16} />
-                  Undo clear
-                </button>
-              )}
-            </div>
-
             <div className="relative flex min-h-0 flex-1 flex-col">
+              {/* Notebook margin line. */}
+              {ruled && (
+                <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-9 w-px bg-mistake-line/25 [[data-theme=dark]_&]:bg-mistake-line/35" />
+              )}
               {text === "" && !checking && (
                 <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-4 px-4 pb-8 text-center">
                   <p className="text-muted">Paste your essay to get started</p>
@@ -404,7 +441,7 @@ export default function EssayChecker({ lessons }: { lessons: Record<string, Less
                 // Locked while checking, so the highlights match the text that was sent.
                 readOnly={checking}
                 aria-describedby="essay-counter essay-too-long"
-                className="block w-full flex-1 resize-none bg-transparent px-4 pt-1 pb-3 text-lg leading-[1.7] text-text focus-visible:outline-none"
+                className={`block w-full flex-1 resize-none bg-transparent pt-3 pr-4 pb-3 text-lg leading-[1.7] text-text focus-visible:outline-none ${ruled ? "notebook-lines pl-12" : "pl-4"}`}
               />
             </div>
           </div>
@@ -417,7 +454,7 @@ export default function EssayChecker({ lessons }: { lessons: Record<string, Less
           {error && (
             <div
               role="alert"
-              className="flex shrink-0 animate-pop gap-3 rounded-lg border-2 border-hint-border bg-hint-bg px-4 py-3 text-hint-text"
+              className="flex shrink-0 animate-pop gap-3 rounded-xl border border-hint-border bg-hint-bg px-4 py-3 text-hint-text"
             >
               <span className="mt-1">
                 <AlertIcon />
@@ -480,7 +517,7 @@ export default function EssayChecker({ lessons }: { lessons: Record<string, Less
         feedback.grade && (
           <motion.p
             variants={springIn}
-            className="flex items-center gap-2 rounded-lg border-2 border-correct-border bg-correct-bg px-4 py-3 font-bold text-correct-text"
+            className="flex items-center gap-2 rounded-xl border border-correct-border bg-correct-bg px-4 py-3 font-bold text-correct-text"
           >
             <CheckIcon />
             Nothing to fix. Great work!
@@ -507,7 +544,7 @@ export default function EssayChecker({ lessons }: { lessons: Record<string, Less
                   onClick={() => openMistake(index)}
                   whileHover={{ x: 4 }}
                   whileTap={{ scale: 0.98 }}
-                  className="flex w-full flex-col gap-1.5 rounded-lg border-2 border-divider p-3 text-left transition-colors hover:border-primary"
+                  className="flex w-full flex-col gap-1.5 rounded-xl border border-divider p-3 text-left transition-colors hover:border-primary"
                 >
                   <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                     <span className="flex items-center gap-2 font-bold whitespace-nowrap text-muted">
@@ -556,9 +593,22 @@ export default function EssayChecker({ lessons }: { lessons: Record<string, Less
       </p>
 
       {status === "editing" && (
-        <CenteredState icon={<FileTextIcon size={32} />} title="Ready when you are">
-          <p className="mt-2 text-muted">Paste your essay and press Check my writing.</p>
-        </CenteredState>
+        <div className="flex flex-1 flex-col items-center justify-center py-8 text-center">
+          <h3 className="text-lg font-semibold md:text-xl">Ready when you are</h3>
+          <p className="mt-1 text-muted">Paste your essay and press Check my writing.</p>
+          {/* A sample fix (from the "Try a sample" essay), so students see what feedback looks like. */}
+          <div aria-hidden="true" className="mt-6 w-full max-w-sm -rotate-1 rounded-xl border border-divider bg-background p-4 text-left shadow-[0_1px_2px_rgb(0_0_0/0.04),0_10px_24px_-12px_rgb(0_0_0/0.18)]">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-sm font-bold text-muted">Example fix</span>
+              <span className="rounded-full bg-tag-bg px-2.5 py-0.5 text-sm font-bold text-tag-text">Past Simple</span>
+            </div>
+            <p className="mt-2 text-lg">
+              I didn&apos;t <span className="fix-strike">knew</span>{" "}
+              <span className="fix-pop font-bold text-correct-text">know</span> anyone.
+            </p>
+            <p className="mt-1 text-base text-muted">After &ldquo;didn&apos;t,&rdquo; use the base verb.</p>
+          </div>
+        </div>
       )}
 
       {checking && (
@@ -624,14 +674,36 @@ export default function EssayChecker({ lessons }: { lessons: Record<string, Less
       </>
     ) : (
       <>
-        <p
-          id="essay-counter"
-          className={nearLimit ? "font-bold text-hint-text" : "text-muted"}
-        >
-          {plural(countWords(text), "word")} · {length.toLocaleString("en-US")} /{" "}
-          {MAX_LENGTH.toLocaleString("en-US")} characters
-          {nearLimit && !tooLong && " · Almost at the limit"}
-        </p>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <p
+            id="essay-counter"
+            className={nearLimit ? "font-bold text-hint-text" : "text-muted"}
+          >
+            {text.trim() === "" ? (
+              // Says why "Check my writing" is greyed out, so it doesn't look broken.
+              `Add your writing above to check it · up to ${MAX_LENGTH.toLocaleString("en-US")} characters`
+            ) : (
+              <>
+                {plural(countWords(text), "word")} · {length.toLocaleString("en-US")} /{" "}
+                {MAX_LENGTH.toLocaleString("en-US")} characters
+                {nearLimit && !tooLong && " · Almost at the limit"}
+              </>
+            )}
+          </p>
+          {/* Clear and Undo sit here, so the writing box has no empty row above the text. */}
+          {!checking && text !== "" && (
+            <button type="button" onClick={clear} className={smallButton}>
+              <XIcon size={16} />
+              Clear
+            </button>
+          )}
+          {!checking && text === "" && clearedText !== null && (
+            <button type="button" onClick={undoClear} className={smallButton}>
+              <UndoIcon size={16} />
+              Undo clear
+            </button>
+          )}
+        </div>
         {/* Not a submit button: a click on "Edit my writing" in the same spot could send the essay again. */}
         <button
           key="check"
@@ -656,9 +728,9 @@ export default function EssayChecker({ lessons }: { lessons: Record<string, Less
     <div
       ref={cardRef}
       data-status={status}
-      className="flex h-full scroll-mt-[calc(var(--header-height)+0.75rem)] flex-col overflow-hidden rounded-2xl border border-divider bg-background shadow-sm"
+      className="flex h-full scroll-mt-[calc(var(--header-height)+0.75rem)] flex-col overflow-hidden rounded-[1.25rem] border border-divider bg-background shadow-[0_1px_2px_rgb(0_0_0/0.04),0_16px_40px_-16px_rgb(0_0_0/0.14)]"
     >
-      <div aria-hidden="true" className="relative h-1 shrink-0 overflow-hidden bg-linear-to-r from-primary to-logo-green">
+      <div aria-hidden="true" className="relative h-[3px] shrink-0 overflow-hidden bg-secondary">
         {checking && (
           <span className="absolute inset-y-0 left-0 w-1/3 animate-shimmer bg-linear-to-r from-transparent via-white/90 to-transparent" />
         )}

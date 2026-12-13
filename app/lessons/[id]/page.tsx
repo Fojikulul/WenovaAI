@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import HeroBackdrop from "@/components/HeroBackdrop";
 import HeroPill from "@/components/HeroPill";
 import { DifficultyBadge } from "@/components/LessonBadges";
 import { lessonDifficulty } from "@/lib/learning";
 import { getLesson, getLessonPlace, getLessons, ruleSentences } from "../lesson";
 import { getQuizLengths } from "../quiz-lengths";
 import LessonView from "./LessonView";
+import StageBand from "@/components/StageBand";
 
 export function generateStaticParams() {
   return getLessons().map((lesson) => ({ id: lesson.id }));
@@ -66,8 +66,8 @@ async function LessonContent({ params }: { params: Promise<{ id: string }> }) {
 
   return (
     <>
-      <section aria-labelledby="lesson-title" className="relative isolate shrink-0 py-4 text-center md:py-5">
-        <HeroBackdrop />
+      <section aria-labelledby="lesson-title" className="relative shrink-0 py-4 text-center md:py-5">
+        <StageBand start="6rem" />
         <Link
           href="/lessons"
           className="mb-2 inline-flex min-h-11 items-center gap-2 font-bold text-secondary underline underline-offset-[3px] transition-colors hover:text-secondary-hover lg:absolute lg:top-4 lg:left-0 lg:mb-0"
@@ -98,9 +98,9 @@ async function LessonContent({ params }: { params: Promise<{ id: string }> }) {
         </div>
         <h1
           id="lesson-title"
-          className="mt-3 animate-fade-up text-[2.25rem] leading-[1.1] font-semibold tracking-tight [animation-delay:80ms] md:text-[2.75rem]"
+          className="mt-3 animate-fade-up text-[2.25rem] leading-[1.1] font-extrabold tracking-[-0.035em] [animation-delay:80ms] md:text-[2.75rem]"
         >
-          <span className="bg-linear-to-r from-heading to-secondary bg-clip-text pb-1 text-transparent">
+          <span className="text-secondary">
             {lesson.title}
           </span>
         </h1>

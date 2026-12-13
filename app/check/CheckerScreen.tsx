@@ -1,8 +1,6 @@
 import { getLessons } from "@/app/lessons/lesson";
-import HeroBackdrop from "@/components/HeroBackdrop";
 import HeroHeadline from "@/components/HeroHeadline";
-import HeroPill from "@/components/HeroPill";
-import MistakeStickers from "@/components/MistakeStickers";
+import HeroPill, { TrophyIcon } from "@/components/HeroPill";
 import EssayChecker from "./EssayChecker";
 
 export default function CheckerScreen() {
@@ -14,23 +12,25 @@ export default function CheckerScreen() {
     <div className="group/screen mx-auto flex w-full max-w-[1240px] flex-col px-4 pb-4 md:px-6 lg:h-[calc(100dvh-var(--header-height)-var(--footer-height))] lg:min-h-[40rem] lg:has-[[data-status=results]]:h-auto">
       <section
         aria-labelledby="hero-title"
-        className="relative isolate shrink-0 py-6 text-center md:py-7 [@media(max-height:820px)]:py-4"
+        className="relative isolate shrink-0 pt-5 pb-6 text-center md:pt-8 md:pb-8 [@media(max-height:820px)]:py-4"
       >
-        <HeroBackdrop />
-        <MistakeStickers />
-
-        <HeroPill>
-          A writing coach for everyone who asks
-          <span className="rounded-md border border-divider bg-surface px-2 font-mono text-base text-heading">
-            is my English correct?
-          </span>
+        <HeroPill icon={<TrophyIcon />}>
+          Congressional App Challenge winner
+          <span className="font-normal whitespace-nowrap text-muted"> · 2027</span>
         </HeroPill>
         <HeroHeadline />
       </section>
 
       {/* "relative" keeps this above the hero's glow. */}
       <div className="relative animate-fade-up [animation-delay:240ms] lg:min-h-0 lg:flex-1 lg:group-has-[[data-status=results]]/screen:h-[calc(100dvh-var(--header-height)-1.5rem)] lg:group-has-[[data-status=results]]/screen:flex-none">
-        <EssayChecker lessons={lessons} />
+        {/* Same stage band as the other pages, starting part way down the card. */}
+        <div aria-hidden="true" className="pointer-events-none absolute top-[42%] left-1/2 -z-10 h-[300vh] w-screen -translate-x-1/2 border-t border-divider bg-stage" />
+        {/* Two sheets peeking out above the card, like a stack of paper. */}
+        <div aria-hidden="true" className="absolute inset-x-6 -top-2 h-6 rounded-t-2xl border border-b-0 border-divider bg-background/60" />
+        <div aria-hidden="true" className="absolute inset-x-3 -top-1 h-6 rounded-t-2xl border border-b-0 border-divider bg-background/80" />
+        <div className="relative h-full">
+          <EssayChecker lessons={lessons} />
+        </div>
       </div>
     </div>
   );

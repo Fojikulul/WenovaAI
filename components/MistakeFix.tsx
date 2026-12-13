@@ -17,9 +17,9 @@ import RuleTag from "./RuleTag";
 export type LessonInfo = { title: string; example: string };
 
 const primaryButton =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 font-bold text-on-primary transition-colors hover:bg-primary-hover active:bg-primary-hover";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-bold text-on-primary transition-colors hover:bg-primary-hover active:bg-primary-hover";
 const secondaryButton =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border-2 border-primary bg-background px-[22px] py-[10px] font-bold text-primary transition-colors hover:bg-surface aria-disabled:cursor-not-allowed aria-disabled:opacity-60 aria-disabled:hover:bg-background";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-primary bg-background px-[22px] py-[10px] font-bold text-primary transition-colors hover:bg-surface aria-disabled:cursor-not-allowed aria-disabled:opacity-60 aria-disabled:hover:bg-background";
 const mistakeWords =
   "rounded bg-mistake-bg px-0.5 underline decoration-mistake-line decoration-wavy decoration-2 underline-offset-4 [box-decoration-break:clone]";
 
@@ -166,13 +166,13 @@ export default function MistakeFix({
 
       <div aria-live="polite">
         {result === "correct" && (
-          <p className="mt-4 flex animate-pop items-center gap-2 rounded-lg border-2 border-correct-border bg-correct-bg px-4 py-3 font-bold text-correct-text">
+          <p className="mt-4 flex animate-pop items-center gap-2 rounded-xl border border-correct-border bg-correct-bg px-4 py-3 font-bold text-correct-text">
             <CheckIcon />
             You got it!
           </p>
         )}
         {result === "unchanged" && (
-          <p className="mt-4 flex animate-pop gap-2 rounded-lg border-2 border-hint-border bg-hint-bg px-4 py-3 font-bold text-hint-text">
+          <p className="mt-4 flex animate-pop gap-2 rounded-xl border border-hint-border bg-hint-bg px-4 py-3 font-bold text-hint-text">
             <span className="mt-1">
               <LightbulbIcon />
             </span>
@@ -180,7 +180,7 @@ export default function MistakeFix({
           </p>
         )}
         {(result === "wrong" || result === "shown") && (
-          <div className="mt-4 animate-pop rounded-lg border-2 border-hint-border bg-hint-bg px-4 py-3">
+          <div className="mt-4 animate-pop rounded-xl border border-hint-border bg-hint-bg px-4 py-3">
             <p className="flex items-center gap-2 font-bold text-hint-text">
               <LightbulbIcon />
               {result === "wrong" ? "Good try! Here's one way:" : "Here's one way:"}
@@ -199,7 +199,7 @@ export default function MistakeFix({
           {lesson && (
             <div>
               <p className="font-bold">Another example of this rule:</p>
-              <p className="mt-1 rounded-lg bg-surface px-4 py-3">{lesson.example}</p>
+              <p className="mt-1 rounded-xl bg-surface px-4 py-3">{lesson.example}</p>
             </div>
           )}
           {!applied && (

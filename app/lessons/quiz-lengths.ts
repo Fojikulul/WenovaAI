@@ -4,5 +4,6 @@ export type QuizLengths = { min: number; max: number; start: number };
 
 export function getQuizLengths(questionCount: number): QuizLengths {
   const max = Math.min(questionCount, 10);
-  return { min: Math.min(3, max), max, start: Math.min(5, max) };
+  // Students pick 2 up to the cap of 10 on the slider; 5 is where it starts.
+  return { min: Math.min(2, max), max, start: Math.min(5, max) };
 }

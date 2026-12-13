@@ -44,7 +44,7 @@ export default function LoginForm({ next, startMode }: { next: string; startMode
           type="submit"
           disabled={goingToGoogle}
           aria-describedby="google-terms"
-          className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-lg border-2 border-border bg-background px-5 py-2.5 font-bold text-text transition-colors hover:border-primary hover:bg-surface disabled:cursor-wait disabled:opacity-70"
+          className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full border border-divider bg-background shadow-sm px-5 py-2.5 font-bold text-text transition-colors hover:border-primary hover:bg-surface disabled:cursor-wait disabled:opacity-70"
         >
           <GoogleLogo />
           {goingToGoogle ? "Opening Google…" : "Continue with Google"}
@@ -61,7 +61,7 @@ export default function LoginForm({ next, startMode }: { next: string; startMode
           .
         </p>
         {googleState.error && (
-          <p role="alert" className="mt-3 rounded-lg bg-mistake-bg px-4 py-3 font-bold text-mistake-text">
+          <p role="alert" className="mt-3 rounded-xl bg-mistake-bg px-4 py-3 font-bold text-mistake-text">
             {googleState.error}
           </p>
         )}
@@ -178,7 +178,7 @@ export default function LoginForm({ next, startMode }: { next: string; startMode
           )}
 
           {state.error && (
-            <p id="auth-error" role="alert" className="rounded-lg bg-mistake-bg px-4 py-3 font-bold text-mistake-text">
+            <p id="auth-error" role="alert" className="rounded-xl bg-mistake-bg px-4 py-3 font-bold text-mistake-text">
               {state.error}
             </p>
           )}

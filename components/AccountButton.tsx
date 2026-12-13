@@ -11,7 +11,7 @@ export default async function AccountButton() {
   const signedIn = await getSignedIn();
   if (!signedIn) {
     return (
-      <Link href="/login" className={`${base} px-3 text-primary hover:bg-surface`}>
+      <Link href="/login" className={`${base} px-3 text-muted hover:bg-surface hover:text-heading`}>
         Sign in
       </Link>
     );
@@ -21,7 +21,7 @@ export default async function AccountButton() {
   return (
     <Link
       href="/settings"
-      className={`${base} size-11 rounded-full bg-linear-to-br from-primary to-logo-green text-lg text-on-primary hover:opacity-90`}
+      className={`${base} size-11 rounded-full bg-secondary text-lg text-on-secondary hover:opacity-90`}
     >
       <span aria-hidden="true">{name.charAt(0).toUpperCase() || "?"}</span>
       <span className="sr-only">Settings and account</span>

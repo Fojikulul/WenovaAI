@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import HeroBackdrop from "./HeroBackdrop";
 import { card, primaryButton, secondaryButton } from "./ui";
+import StageBand from "@/components/StageBand";
 
 export function AccountPage({
   title,
@@ -18,17 +18,17 @@ export function AccountPage({
     <div
       className={`mx-auto w-full px-4 pb-12 md:px-6 ${width === "narrow" ? "max-w-[560px]" : "max-w-[1240px]"}`}
     >
-      <section aria-labelledby="page-title" className="relative isolate py-8 text-center md:py-10">
-        <HeroBackdrop />
+      <section aria-labelledby="page-title" className="relative py-8 text-center md:py-10">
+        <StageBand start="5rem" />
         <h1
           id="page-title"
-          className="animate-fade-up text-[2.25rem] leading-[1.1] font-semibold tracking-tight md:text-[2.75rem]"
+          className="animate-fade-up text-[2.25rem] leading-[1.1] font-extrabold tracking-[-0.035em] md:text-[2.75rem]"
         >
-          <span className="bg-linear-to-r from-heading to-secondary bg-clip-text pb-1 text-transparent">
+          <span className="text-secondary">
             {title}
           </span>
         </h1>
-        {intro && <p className="mt-3 animate-fade-up text-muted [animation-delay:80ms]">{intro}</p>}
+        {intro && <p className="mt-3 animate-fade-up text-balance text-text [animation-delay:80ms] md:text-lg">{intro}</p>}
       </section>
       {/* "relative" keeps this above the hero's glow. */}
       <div className="relative animate-fade-up [animation-delay:120ms]">{children}</div>
@@ -39,7 +39,7 @@ export function AccountPage({
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <div className={`${card} ${className}`}>
-      <div aria-hidden="true" className="h-1 bg-linear-to-r from-primary to-logo-green" />
+      <div aria-hidden="true" className="h-[3px] bg-secondary" />
       <div className="p-5 md:p-6">{children}</div>
     </div>
   );

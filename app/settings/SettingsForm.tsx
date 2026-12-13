@@ -129,7 +129,7 @@ export default function SettingsForm({
               {DIFFICULTIES.map((option) => (
                 <label
                   key={option}
-                  className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border-2 px-4 py-2 font-bold transition-colors has-focus-visible:[outline:3px_solid_var(--ring)] ${
+                  className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border-2 px-4 py-2 font-bold transition-colors has-focus-visible:[outline:3px_solid_var(--ring)] ${
                     difficulty === option
                       ? "border-primary bg-surface text-heading"
                       : "border-border text-text hover:border-primary"
@@ -155,7 +155,7 @@ export default function SettingsForm({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.15 }}
-                className="rounded-lg bg-surface px-4 py-3"
+                className="rounded-xl bg-surface px-4 py-3"
               >
                 <strong>What this changes:</strong> {DIFFICULTY_EFFECTS[difficulty]}
               </motion.p>
@@ -163,12 +163,12 @@ export default function SettingsForm({
           </fieldset>
 
           {state.error && (
-            <p role="alert" className="rounded-lg bg-mistake-bg px-4 py-3 font-bold text-mistake-text">
+            <p role="alert" className="rounded-xl bg-mistake-bg px-4 py-3 font-bold text-mistake-text">
               {state.error}
             </p>
           )}
           {state.saved && !dirty && !saving && (
-            <p role="status" className="rounded-lg bg-correct-bg px-4 py-3 font-bold text-correct-text">
+            <p role="status" className="rounded-xl bg-correct-bg px-4 py-3 font-bold text-correct-text">
               Saved. Your learning path is updated.
             </p>
           )}
@@ -227,7 +227,7 @@ function AccountCard({ email, memberSince }: { email: string; memberSince: strin
           </p>
 
           {confirming ? (
-            <div role="alertdialog" aria-labelledby="confirm-title" className="mt-3 rounded-lg border-2 border-mistake-line p-4">
+            <div role="alertdialog" aria-labelledby="confirm-title" className="mt-3 rounded-xl border border-mistake-line p-4">
               <p id="confirm-title" className="font-bold">
                 {confirming === "data"
                   ? "Delete all your progress and your learning path? Your account stays."

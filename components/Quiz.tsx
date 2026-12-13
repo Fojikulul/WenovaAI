@@ -105,7 +105,7 @@ function MistakeSentence({
       transition={{ type: "spring", stiffness: 300, damping: 26 }}
       className="relative mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-2 overflow-hidden rounded-xl border-l-4 border-primary bg-surface px-4 py-3 text-xl leading-snug"
     >
-      <span className="pointer-events-none absolute inset-0 bg-linear-to-r from-primary/10 via-transparent to-logo-green/10" />
+      <span className="pointer-events-none absolute inset-0 bg-linear-to-r from-secondary/10 via-transparent to-secondary/5" />
       {sentenceChunks(sentence).map((chunk, index) => {
         const tappable = options.includes(chunk.word);
         const isAnswer = answered && chunk.word === answer;
@@ -229,10 +229,10 @@ function CountUp({ to }: { to: number }) {
 }
 
 const primaryButton =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 font-bold text-on-primary transition-colors hover:bg-primary-hover active:bg-primary-hover";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-bold text-on-primary transition-colors hover:bg-primary-hover active:bg-primary-hover";
 
 const outlineButton =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border-2 border-primary bg-background px-6 py-3 font-bold text-primary transition-colors hover:bg-surface";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-primary bg-background px-6 py-3 font-bold text-primary transition-colors hover:bg-surface";
 
 export default function Quiz({
   questions: bank,
@@ -360,7 +360,7 @@ export default function Quiz({
             {preview.options.map((option) => (
               <div
                 key={option}
-                className="flex min-h-12 items-center rounded-lg border-2 border-border bg-background px-4 py-2.5 text-lg"
+                className="flex min-h-12 items-center rounded-xl border-2 border-border bg-background px-4 py-2.5 text-lg"
               >
                 {option}
               </div>
@@ -608,7 +608,7 @@ export default function Quiz({
         </p>
         <div aria-hidden="true" className="h-2 flex-1 overflow-hidden rounded-full bg-divider">
           <motion.div
-            className="h-full origin-left rounded-full bg-linear-to-r from-primary to-logo-green"
+            className="h-full origin-left rounded-full bg-secondary"
             initial={false}
             animate={{ scaleX: progress }}
             transition={{ type: "spring", stiffness: 200, damping: 26 }}
@@ -656,7 +656,7 @@ export default function Quiz({
 
               let style = "border-border bg-background text-text hover:border-primary";
               if (showCorrect) style = "border-correct-border bg-correct-bg text-correct-text font-bold";
-              else if (showWrong) style = "border-mistake-line bg-mistake-bg text-text";
+              else if (showWrong) style = "border-mistake-line bg-mistake-bg font-bold text-mistake-text";
               else if (answered) style = "border-divider bg-background text-muted";
 
               return (
@@ -678,7 +678,7 @@ export default function Quiz({
                   transition={{ duration: 0.4, delay: answered ? 0 : position * 0.05 }}
                   whileHover={answered ? undefined : { x: 4 }}
                   whileTap={answered ? undefined : { scale: 0.98 }}
-                  className={`flex min-h-12 w-full items-center gap-3 rounded-lg border-2 px-4 py-2.5 text-left text-lg transition-colors aria-disabled:cursor-default ${style}`}
+                  className={`flex min-h-12 w-full items-center gap-3 rounded-xl border-2 px-4 py-2.5 text-left text-lg transition-colors aria-disabled:cursor-default ${style}`}
                 >
                   <span className="flex-1">{option}</span>
                   {showCorrect && (
@@ -701,12 +701,13 @@ export default function Quiz({
           <AnimatePresence>
             {answered && (
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
+                // Pops up: green when right, red when wrong.
+                initial={{ opacity: 0, y: 16, scale: 0.94 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ type: "spring", stiffness: 300, damping: 24 }}
+                transition={{ type: "spring", stiffness: 420, damping: 22 }}
                 className={`mt-4 flex flex-col gap-3 rounded-xl border-2 p-4 md:flex-row md:items-end ${
-                  isCorrect ? "border-correct-border bg-correct-bg" : "border-hint-border bg-hint-bg"
+                  isCorrect ? "border-correct-border bg-correct-bg" : "border-mistake-line bg-mistake-bg"
                 }`}
               >
                 <div id={feedbackId} className="flex-1">
@@ -730,7 +731,7 @@ export default function Quiz({
                     </div>
                   ) : (
                     <>
-                      <p className="flex items-center gap-2 text-lg font-bold text-hint-text">
+                      <p className="flex items-center gap-2 text-lg font-bold text-mistake-text">
                         <XIcon />
                         {message}
                       </p>
@@ -739,7 +740,15 @@ export default function Quiz({
                       </p>
                     </>
                   )}
-                  <p className="mt-1 text-text">{question.explanation}</p>
+                  {/* The reason, set apart so it stands out from the verdict. */}
+                  <p
+                    className={`mt-3 rounded-lg border-l-4 bg-background px-3 py-2 text-text ${
+                      isCorrect ? "border-correct-border" : "border-mistake-line"
+                    }`}
+                  >
+                    <span className="font-bold text-heading">Why: </span>
+                    {question.explanation}
+                  </p>
                 </div>
                 <motion.button
                   ref={nextRef}

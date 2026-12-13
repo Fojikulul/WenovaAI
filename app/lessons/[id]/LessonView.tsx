@@ -104,7 +104,7 @@ export default function LessonView({
             transition={{ duration: 0.5 }}
             className="mb-2 flex justify-center"
           >
-            <span className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-primary to-secondary px-4 py-1 text-on-primary">
+            <span className="inline-flex items-center gap-2 rounded-full bg-secondary px-4 py-1 text-on-secondary">
               Level up! You&apos;re now at {MASTERY_LABELS[levelUp]}.
             </span>
           </motion.span>
@@ -128,8 +128,8 @@ export default function LessonView({
     ) : null;
 
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-divider bg-background shadow-sm">
-      <div aria-hidden="true" className="h-1 shrink-0 bg-linear-to-r from-primary to-logo-green" />
+    <div className="flex h-full flex-col overflow-hidden rounded-[1.25rem] border border-divider bg-background shadow-[0_1px_2px_rgb(0_0_0/0.04),0_16px_40px_-16px_rgb(0_0_0/0.14)]">
+      <div aria-hidden="true" className="h-[3px] shrink-0 bg-secondary" />
 
       <div className="grid min-h-0 flex-1 lg:grid-cols-2">
         <section
@@ -152,7 +152,7 @@ export default function LessonView({
                 <motion.li key={index} variants={springIn} className="flex gap-3">
                   <span
                     aria-hidden="true"
-                    className="mt-[calc(0.8em-0.25rem)] size-2 shrink-0 rounded-full bg-logo-green"
+                    className="mt-[calc(0.8em-0.25rem)] size-2 shrink-0 rounded-full bg-secondary"
                   />
                   <span>
                     <RuleText text={sentence} delay={index * 0.1} />
@@ -163,14 +163,14 @@ export default function LessonView({
 
             <motion.div variants={springIn}>
               <h3 className="mt-6 text-lg font-semibold">Example</h3>
-              <p className="mt-2 rounded-lg bg-surface px-4 py-3 text-lg">{lesson.example}</p>
+              <p className="mt-2 rounded-xl bg-surface px-4 py-3 text-lg">{lesson.example}</p>
             </motion.div>
 
             <motion.div variants={springIn}>
               <h3 className="mt-6 text-lg font-semibold">Common mistake</h3>
             </motion.div>
             <div className="mt-2 flex flex-col gap-3">
-              <motion.div variants={springIn} className="rounded-lg bg-mistake-bg px-4 py-3">
+              <motion.div variants={springIn} className="rounded-xl bg-mistake-bg px-4 py-3">
                 <p className="flex items-center gap-2 font-bold text-mistake-text">
                   <Icon>
                     <path d="M18 6 6 18" />
@@ -184,7 +184,7 @@ export default function LessonView({
               </motion.div>
               <motion.div
                 variants={springIn}
-                className="rounded-lg border-2 border-correct-border bg-correct-bg px-4 py-3"
+                className="rounded-xl border border-correct-border bg-correct-bg px-4 py-3"
               >
                 <p className="flex items-center gap-2 font-bold text-correct-text">
                   <Icon>
