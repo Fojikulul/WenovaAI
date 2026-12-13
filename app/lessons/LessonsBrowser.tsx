@@ -215,7 +215,7 @@ export default function LessonsBrowser({
         <button
           type="button"
           onClick={pickOne}
-          className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border-2 border-primary bg-background px-4 font-bold text-primary transition-[background-color,transform] hover:bg-surface active:scale-[0.97]"
+          className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-primary bg-background px-5 font-bold text-primary transition-[background-color,transform] hover:bg-surface active:scale-[0.97]"
         >
           <span className="transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:rotate-180">
             <Icon>
