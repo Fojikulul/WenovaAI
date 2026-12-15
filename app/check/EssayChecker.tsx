@@ -397,7 +397,11 @@ export default function EssayChecker({ lessons }: { lessons: Record<string, Less
               )}
               {text === "" && !checking && (
                 <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-4 px-4 pb-8 text-center">
-                  <p className="text-muted">Paste your essay to get started</p>
+                  {/* How Wenova works, right where students start. */}
+                  <p className="max-w-sm text-balance font-semibold text-heading">
+                    Paste your essay, fix mistakes with{" "}
+                    <span className="whitespace-nowrap">teacher-style</span> notes, and practice the rules.
+                  </p>
                   <div className="flex flex-wrap justify-center gap-3">
                     <button type="button" onClick={pasteText} className={startButton}>
                       <ClipboardIcon size={16} />

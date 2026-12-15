@@ -117,7 +117,7 @@ export default function HeroHeadline() {
     <div className="relative mx-auto w-fit max-w-full">
       <h1
         id="hero-title"
-        className="mt-5 text-[2rem] min-[400px]:text-[2.25rem] leading-[1.05] font-extrabold tracking-[-0.035em] text-balance md:text-5xl lg:text-[3.5rem] lg:[@media(max-height:820px)]:text-[2.75rem]"
+        className="mt-2 text-[2rem] min-[400px]:text-[2.25rem] leading-[1.05] font-extrabold tracking-[-0.035em] text-balance md:text-5xl lg:text-[3.5rem] lg:[@media(max-height:820px)]:text-[2.75rem]"
       >
         {/* One string: Chrome drops a lone space between two text parts here. */}
         <span className="sr-only">{`${LINE_1} ${LINE_2}`}</span>
@@ -156,12 +156,6 @@ export default function HeroHeadline() {
           </span>
         </span>
       </h1>
-
-      {/* The subtitle sits right under the headline, sized as its partner. */}
-      <p className="mx-auto mt-3 max-w-[36rem] animate-fade-up text-[1.0625rem] leading-relaxed text-balance text-text [animation-delay:120ms] md:text-xl">
-        Paste your essay, fix mistakes with <span className="whitespace-nowrap">teacher-style</span> notes,
-        and practice the rules.
-      </p>
 
       {/* The original tagline: a live green dot, then the question students ask. */}
       <p className="mx-auto mt-5 w-fit max-w-full animate-fade-up [animation-delay:200ms] md:text-lg">
