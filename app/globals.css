@@ -137,7 +137,7 @@
   --color-paper-fold: var(--paper-fold);
 
   --font-sans: var(--font-atkinson), system-ui, sans-serif;
-  --font-heading: var(--font-jakarta), system-ui, sans-serif;
+  --font-heading: var(--font-literata), Georgia, serif;
 }
 
 @theme {
@@ -315,7 +315,7 @@
   h3 {
     font-family: var(--font-heading);
     color: var(--heading);
-    letter-spacing: -0.025em;
+    letter-spacing: -0.01em; /* a serif needs less tightening than a sans */
   }
 
   :focus-visible {

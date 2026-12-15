@@ -117,7 +117,7 @@ export default function HeroHeadline() {
     <div className="relative mx-auto w-fit max-w-full">
       <h1
         id="hero-title"
-        className="mt-2 text-[2rem] min-[400px]:text-[2.25rem] leading-[1.05] font-extrabold tracking-[-0.035em] text-balance md:text-5xl lg:text-[3.5rem] lg:[@media(max-height:820px)]:text-[2.75rem]"
+        className="mt-2 text-[2rem] min-[400px]:text-[2.25rem] leading-[1.05] font-bold tracking-[-0.015em] text-balance md:text-5xl lg:text-[3.5rem] lg:[@media(max-height:820px)]:text-[2.75rem]"
       >
         {/* One string: Chrome drops a lone space between two text parts here. */}
         <span className="sr-only">{`${LINE_1} ${LINE_2}`}</span>
@@ -165,7 +165,7 @@ export default function HeroHeadline() {
             <span className="relative inline-flex size-2.5 rounded-full bg-secondary" />
           </span>
           <span className="text-left">A writing coach for everyone who asks</span>
-          <span className="rounded-md border border-divider bg-surface px-2 font-mono text-[0.9375rem] text-heading md:text-base">
+          <span className="font-mono text-[0.9375rem] text-heading md:text-base">
             is my English correct?
           </span>
         </span>

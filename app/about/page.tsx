@@ -28,7 +28,7 @@ export default function AboutPage() {
         <StageBand start="0rem" />
         <h1
           id="about-title"
-          className="animate-fade-up text-[2.5rem] leading-[1.05] font-extrabold tracking-[-0.035em] md:text-[3.5rem]"
+          className="animate-fade-up text-[2.5rem] leading-[1.05] font-bold tracking-[-0.015em] md:text-[3.5rem]"
         >
           <span className="text-secondary">
             About Wenova

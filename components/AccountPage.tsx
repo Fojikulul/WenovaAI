@@ -22,7 +22,7 @@ export function AccountPage({
         <StageBand start="5rem" />
         <h1
           id="page-title"
-          className="animate-fade-up text-[2.25rem] leading-[1.1] font-extrabold tracking-[-0.035em] md:text-[2.75rem]"
+          className="animate-fade-up text-[2.25rem] leading-[1.1] font-bold tracking-[-0.015em] md:text-[2.75rem]"
         >
           <span className="text-secondary">
             {title}
