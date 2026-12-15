@@ -1,6 +1,6 @@
 import { getLessons } from "@/app/lessons/lesson";
 import HeroHeadline from "@/components/HeroHeadline";
-import HeroPill, { TrophyIcon } from "@/components/HeroPill";
+import AwardTicker from "@/components/AwardTicker";
 import EssayChecker from "./EssayChecker";
 
 export default function CheckerScreen() {
@@ -10,14 +10,11 @@ export default function CheckerScreen() {
 
   return (
     <div className="group/screen mx-auto flex w-full max-w-[1240px] flex-col px-4 pb-4 md:px-6 lg:h-[calc(100dvh-var(--header-height)-var(--footer-height))] lg:min-h-[40rem] lg:has-[[data-status=results]]:h-auto">
+      <AwardTicker />
       <section
         aria-labelledby="hero-title"
         className="relative isolate shrink-0 pt-5 pb-6 text-center md:pt-8 md:pb-8 [@media(max-height:820px)]:py-4"
       >
-        <HeroPill icon={<TrophyIcon />}>
-          Congressional App Challenge winner
-          <span className="font-normal whitespace-nowrap text-muted"> · 2027</span>
-        </HeroPill>
         <HeroHeadline />
       </section>
 
