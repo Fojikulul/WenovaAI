@@ -3,7 +3,7 @@
 > These rules override `MASTER.md` for the Essay Checker only. Everything not listed here
 > follows `MASTER.md`. CLAUDE.md still wins over both.
 
-**2026-12-12 (Johnny, branch feature/minimal-redesign):** minimal restyle. Warm off-white page (`--canvas`), white cards, near-black buttons, one green accent, Plus Jakarta Sans headings, flat "W" logo, phone nav on its own row, dotted hero backdrop (no grid, no paper sheet), example fixes as a row of chips under the headline (two on phones), slim cookie bar, and a hint in the counter while the box is empty. Older notes below still describe the layout.
+**2026-12-12 (Johnny, branch feature/minimal-redesign):** minimal restyle. Warm off-white page (`--canvas`), white cards, near-black buttons, one green accent, Literata headings (switched from Plus Jakarta Sans on 2026-12-15; body text stays Atkinson Hyperlegible), flat "W" logo, phone nav on its own row, dotted hero backdrop (no grid, no paper sheet), example fixes as a row of chips under the headline (two on phones), slim cookie bar, and a hint in the counter while the box is empty. Older notes below still describe the layout.
 
 First decided by Vasyl on 2026-10-18; redesigned on 2026-10-20 after the reference design
 humanizemax.ai (light and dark theme). See AI_LOG.md.

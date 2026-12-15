@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Atkinson_Hyperlegible_Next, Plus_Jakarta_Sans } from "next/font/google";
+import { Atkinson_Hyperlegible_Next, Literata } from "next/font/google";
 import Link from "next/link";
 import { Suspense } from "react";
 import AccountButton from "@/components/AccountButton";
@@ -10,9 +10,11 @@ import MotionProvider from "@/components/MotionProvider";
 import ThemeToggle from "@/components/ThemeToggle";
 import "./globals.css";
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+// Headings: Literata, a book serif made for reading on screens.
+const literata = Literata({
+  variable: "--font-literata",
   subsets: ["latin", "latin-ext"],
+  axes: ["opsz"],
 });
 
 // adjustFontFallback is off: next/font has no size data for this font.
@@ -39,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${jakarta.variable} ${atkinson.variable} h-full antialiased`}
+      className={`${literata.variable} ${atkinson.variable} h-full antialiased`}
     >
       <head>
         {/* suppressHydrationWarning: some antivirus programs add their own <script> here. */}
