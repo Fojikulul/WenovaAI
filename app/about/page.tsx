@@ -24,7 +24,8 @@ export default function AboutPage() {
   return (
     <div className="mx-auto w-full max-w-[1240px] px-4 pb-16 md:px-6">
       <section aria-labelledby="about-title" className="relative py-10 text-center md:py-14">
-        <StageBand start="1.5rem" />
+        {/* The band starts where this intro ends; the story below gets room under its edge. */}
+        <StageBand start="0rem" />
         <h1
           id="about-title"
           className="animate-fade-up text-[2.5rem] leading-[1.05] font-extrabold tracking-[-0.035em] md:text-[3.5rem]"
@@ -38,7 +39,7 @@ export default function AboutPage() {
         </p>
       </section>
 
-      <div className="relative mx-auto flex max-w-[65ch] flex-col gap-12 text-lg leading-relaxed md:text-xl">
+      <div className="relative mx-auto flex max-w-[65ch] flex-col gap-12 pt-12 text-lg leading-relaxed md:pt-16 md:text-xl">
         <Reveal className="flex flex-col gap-4">
           <h2 className={heading}>Why we built it</h2>
           <p>None of us grew up speaking English. We learned it the hard way.</p>
