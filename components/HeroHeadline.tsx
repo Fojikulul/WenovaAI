@@ -165,7 +165,7 @@ export default function HeroHeadline() {
             <span className="relative inline-flex size-2.5 rounded-full bg-secondary" />
           </span>
           <span className="text-left">A writing coach for everyone who asks</span>
-          <span className="font-mono text-[0.9375rem] text-heading md:text-base">
+          <span className="text-heading">
             is my English correct?
           </span>
         </span>
