@@ -21,7 +21,7 @@ export default function LessonsPage() {
         <StageBand start="5rem" />
         <h1
           id="lessons-title"
-          className="max-w-3xl animate-fade-up text-[2.25rem] leading-[1.05] font-extrabold tracking-[-0.035em] md:text-[3.25rem]"
+          className="max-w-3xl animate-fade-up text-[2.25rem] leading-[1.05] font-bold tracking-[-0.015em] md:text-[3.25rem]"
         >
           Grammar lessons, from the first rule{" "}
           <span className="text-secondary">

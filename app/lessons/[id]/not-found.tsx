@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function LessonNotFound() {
   return (
     <div className="mx-auto w-full max-w-[720px] px-4 py-12 md:px-6 md:py-16">
-      <h1 className="text-[1.75rem] leading-tight font-extrabold tracking-[-0.03em] md:text-4xl">
+      <h1 className="text-[1.75rem] leading-tight font-bold tracking-[-0.015em] md:text-4xl">
         Lesson not found
       </h1>
       <p className="mt-4 text-muted">
